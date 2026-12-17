@@ -1,0 +1,27 @@
+{
+  "title": "Lost in liberation: Bercovici-Pata vs Meixner",
+  "description": "<p>Preprint (62 pages, PDF and LaTeX source).</p><p>The Bercovici-Pata bijection preserves cumulants, while the Meixner correspondence preserves the parameters of the orthogonal polynomials. The two rules agree for the Gaussian and Poisson laws but give different fourth moments for the centered exponential law.</p><p>We prove that the binomial laws are exactly the Meixner laws that can be added to the full Bercovici-Pata bijection. A one-parameter family of maps on moment sequences recovers both correspondences. We relate the Fourier transform of the classical law to the R-transform of its free partner and characterize Meixner pairs using their orthogonal polynomials.</p><p>For a sum of N signs the parameter is 1/N. We recover it by counting indices on the diagonal tori of easy quantum groups and characterize the classical and free real tori by fourth moments.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Chat"
+    }
+  ],
+  "keywords": [
+    "free probability",
+    "Bercovici-Pata bijection",
+    "Meixner distributions",
+    "free Meixner distributions",
+    "infinite divisibility",
+    "orthogonal polynomials",
+    "noncrossing partitions",
+    "easy quantum groups",
+    "diagonal tori"
+  ]
+}
