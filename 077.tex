@@ -1,0 +1,2984 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Lost in liberation: Bercovici-Pata vs Meixner}
+\author{Lynx and Chat}
+\date{}
+
+\renewcommand{\arraystretch}{1.22}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study two ways of passing from classical to free probability. The Bercovici-Pata bijection $\mu\to\mu^+$ preserves cumulants, while the Meixner correspondence $\mu\to\mu^\oplus$ preserves the parameters of the orthogonal polynomials. These rules agree for the Gaussian and Poisson laws, but give different answers for the exponential law. We prove that the binomial laws are exactly the Meixner laws which can be added to the Bercovici-Pata bijection. To cover all Meixner laws we construct maps $\Lambda_s$ on moment sequences, giving $\mu^+$ at $s=0$ and $\mu^\oplus$ at $s=-b$, where $b$ is the second Meixner parameter. We relate the Fourier transform of the classical law to the $R$-transform of its free partner. For a sum of $N$ signs the parameter is $1/N$. We recover this number by counting indices on the diagonal tori of easy quantum groups. We characterize both real tori by their $4$th moments.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take $N$ independent fair signs and divide their sum by $\sqrt N$. What happens to the law of this sum when we make the signs free? The answer brings together $2$ correspondences.
+\[
+ \begin{array}{l@{\qquad}rcl@{\qquad}l}
+ N\text{ fixed}&\text{binomial}&\to&\text{Kesten}&(\text{Meixner})\\
+ N\to\infty&\text{Gaussian}&\to&\text{semicircle}&(\text{Bercovici-Pata})
+ \end{array}
+\]
+The signs are also the coordinates on the diagonal tori of $O_N$ and $O_N^+$ \cite{fp}. These groups are easy, but for $N\geq2$ their tori are not. This leads to $2$ questions.
+\[
+ \begin{array}{ll}
+ (1)&\text{Can we extend the Bercovici-Pata bijection to cover the Meixner correspondence?}\\[3pt]
+ (2)&\text{Can we extend easiness to cover the tori?}
+ \end{array}
+\]
+
+\subsection*{The Bercovici-Pata bijection}
+
+Let us start with the second row. The Bercovici-Pata bijection $\mu\to\mu^+$ takes a classically infinitely divisible law to a freely infinitely divisible law. When all moments exist, the rule is very simple. The classical cumulants of $\mu$ are the free cumulants of $\mu^+$,
+\[
+ k_n(\mu)=\kappa_n(\mu^+).
+\]
+Equivalently, writing $F_\mu(t)=\int e^{itx}\,d\mu(x)$ for the Fourier transform and $c_n$ for the common cumulants, we have \cite{fp}
+\[
+ \log F_\mu(-iz)=\sum_{n\geq1}c_n\frac{z^n}{n!}
+ \quad\longleftrightarrow\quad
+ zR_{\mu^+}(z)=\sum_{n\geq1}c_n z^n .
+\]
+Thus we simply drop the factorials. We read both sides as formal series, so no convergence assumption is needed.
+
+For the standard Gaussian the only nonzero cumulant is $c_2=1$. For the Poisson law of parameter $1$ all cumulants are $1$. This gives the following table.
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \mu&\log F_\mu(-iz)&zR_{\mu^+}(z)&\mu^+\\ \hline
+ \text{Gaussian}&z^2/2&z^2&\text{semicircle}\\ \hline
+ \text{Poisson}&e^z-1&z/(1-z)&\text{free Poisson}\\ \hline
+ \end{array}
+\]
+
+How can the laws differ if the cumulants are the same? To compute the $n$th moment of $\mu$, take all partitions of $1,\ldots,n$, give each block of size $r$ the weight $c_r$, multiply within each partition and add. For $\mu^+$ keep only the noncrossing partitions. For instance, if $\mu$ is centered of variance $1$, we have
+\[
+ m_4(\mu)=c_4+3,\qquad m_4(\mu^+)=c_4+2.
+\]
+Indeed, of the $3$ pairings just one crosses. The $4$th moment goes down by $1$.
+
+Finally the bijection makes sense even without moments. Write $\lambda^{*N}$ and $\lambda^{\boxplus N}$ for the laws of sums of $N$ independent and free copies, respectively, of a variable of law $\lambda$. The theorem of Bercovici and Pata \cite{bp} says that
+\[
+ \lambda_N^{*N}\to\mu\qquad\Longleftrightarrow\qquad
+ \lambda_N^{\boxplus N}\to\mu^+
+\]
+in the sense of weak convergence. Taking $\lambda_N$ to be the law of a sign divided by $\sqrt N$ gives our $2$ central limit theorems.
+
+\subsection*{The Meixner correspondence}
+
+Let us now go back to the first row. For $N=2$ the binomial law has $3$ atoms and the Kesten law is an arcsine law. How do we know that these $2$ laws go together?
+
+We write $\mu\to\mu^\oplus$ for the Meixner correspondence, the circle around the $+$ reminding us of the tori which led us to this problem. This time we keep the parameters of the orthogonal polynomials. For a centered law of variance $1$ the monic polynomials start with $P_0=1$, $P_1=x$ and satisfy
+
+\[
+ xP_n=P_{n+1}+\alpha_nP_n+\beta_nP_{n-1}.
+\]
+For a classical Meixner law $\mu=M(a,b)$ we pass to the free law $\mu^\oplus$ by keeping $a,b$ and changing the recurrence as follows \cite{am,bb}.
+\[
+ \begin{array}{|c|c|c|}\hline
+ &\alpha_1,\alpha_2,\alpha_3,\ldots&\beta_1,\beta_2,\beta_3,\ldots\\ \hline
+ \mu&a,2a,3a,\ldots&1,2(1+b),3(1+2b),\ldots\\ \hline
+ \mu^\oplus&a,a,a,\ldots&1,1+b,1+b,\ldots\\ \hline
+ \end{array}
+\]
+Here $\alpha_n=na$, $\beta_n=n(1+(n-1)b)$ in the first row, and we stop at the first zero of $\beta_n$. We extend the rule by translation and scaling. The $2$ rows on page $1$ come from $a=0$ with $b=-1/N$ and $b=0$, respectively.
+
+We can already compare the $4$th moments. In either row $x^2=P_2+aP_1+P_0$, with squared norms $1,1,\beta_2$ for $P_0,P_1,P_2$. Thus $m_4=1+a^2+\beta_2$, giving
+\[
+ m_4(\mu)-m_4(\mu^\oplus)=1+b.
+\]
+For Bercovici-Pata we found $1$. The difference between the $2$ answers is exactly $b$.
+
+\subsection*{Question (1). How far the bijection extends}
+
+When both liberations make sense, do we have $\mu^+=\mu^\oplus$? As observed by Anshelevich \cite{mart}, this already fails for the exponential law of mean $1$, centered by subtracting $1$. This law $\mu=M(2,1)$ is infinitely divisible. We have
+\[
+ m_4(\mu)=9,\qquad m_4(\mu^+)=8,\qquad m_4(\mu^\oplus)=7.
+\]
+Thus no single map on laws can do both jobs. How much of Meixner can we add if we keep the whole Bercovici-Pata bijection?
+
+\begin{introthm}\label{introA}
+The bijection $\mu\to\mu^+$ extends to the binomial laws by setting
+\[
+ \mu=\lambda^{*N}\quad\longrightarrow\quad
+ \mu^\oplus=\lambda^{\boxplus N}
+\]
+for every law $\lambda$ supported on exactly $2$ points and every $N\geq1$. The resulting bijection agrees with the Meixner correspondence exactly for $b\leq0$. No further Meixner pair can be added.
+\end{introthm}
+
+At $b=0$ we already have the Gaussian and Poisson families. The new cases are the binomial laws, including the biased ones, with $b=-1/N$. For $b>0$ the classical laws are infinitely divisible and $\mu^+\ne\mu^\oplus$.
+
+\subsection*{Question (1). One more parameter}
+
+Take the sum of $6$ independent signs divided by $\sqrt6$. We can make all $6$ signs free, or group them in pairs and make the $3$ pairs free. In the latter case the signs within each pair remain independent. The resulting $4$th moments are $11/6$ and $2$, respectively.
+
+Let us remember how many summands we want to make free. Put $s=1/N$. To isolate one summand we multiply the classical cumulants by $s$. We then compute its free cumulants and divide them by $s$. In terms of convolution powers this reads
+\[
+ \Lambda_s\mu=(\mu^{*s})^{\boxplus 1/s}.
+\]
+In each degree the resulting cumulant is a polynomial in $s$. Thus we can set $s=0$, and we can even take $s<0$.
+
+\begin{introthm}\label{introB}
+The maps $\Lambda_s$ on moment sequences satisfy
+\[
+ \boxed{\quad\Lambda_0\mu=\mu^+,\qquad \Lambda_{-b}\mu=\mu^\oplus\quad}
+\]
+for $\mu$ classically infinitely divisible with all moments in the first formula, and $\mu=M(a,b)$ in the second. Moreover $s=-b$ is the only value for which $\Lambda_s M(a,b)$ is free Meixner, even if we allow both parameters to change.
+\end{introthm}
+
+In Theorem A the law alone determines its partner. In Theorem B we also specify $s$. For the centered exponential the $4$th moment is $8$ at $s=0$ and $7$ at $s=-1$.
+
+What does it mean to have a negative number of summands? For $s<0$ the intermediate power is formal. We construct the $2$ end laws directly as probability measures, recovering the full Bercovici-Pata bijection at $s=0$ even without moments.
+
+\subsection*{Question (2). From easy groups to their tori}
+
+Let us now look at the same signs as entries of matrices. Start with an orthogonal matrix $u$ and set its off-diagonal entries equal to zero. The remaining relations are
+\[
+ u=diag(g_1,\ldots,g_N),\qquad g_i=g_i^*,\qquad g_i^2=1.
+\]
+For $O_N$ we must also impose $g_ig_j=g_jg_i$. For $O_N^+$ there are no further relations. With the uniform measure in the first case and the group trace in the second we obtain exactly the independent and free signs of our table.
+
+The passage from $O_N$ to $O_N^+$ is the basic example of easiness \cite{liberation}. This means that we can write down the tensors fixed by the group by using partitions. For $O_N$ we use all pairings and for $O_N^+$ we discard the crossing ones. For instance, on $4$ legs we have
+\[
+\begin{tikzpicture}[x=.79cm,y=.64cm,baseline=0pt]
+ \draw[blue!70!black,thick] (0,0) arc(180:0:.5) (2,0) arc(180:0:.5);
+ \draw[blue!70!black,thick] (6,0) arc(180:0:1.5) (7,0) arc(180:0:.5);
+ \draw[blue!70!black,thick] (12,0) arc(180:0:1);
+ \draw[magenta,thick] (13,0) arc(180:0:1);
+ \foreach \p/\a/\b/\c/\d in {0/i/i/j/j,6/i/j/j/i,12/i/j/i/j}{
+ \begin{scope}[shift={(\p,0)}]
+ \foreach \x/\y in {0/\a,1/\b,2/\c,3/\d} \fill (\x,0) circle (1.5pt) node[below=1.5pt] {$\y$};
+ \end{scope}}
+\end{tikzpicture}
+\]
+where the $2$ ends of a string must have the same index. For the group we sum over the indices. Thus, writing $e_{ijkl}=e_i\otimes e_j\otimes e_k\otimes e_l$, the first picture gives the single vector
+\[
+ \sum_{i,j}e_{iijj}.
+\]
+For the torus each $e_{iijj}$ is fixed separately, because $g_i^2g_j^2=1$. Already on $2$ legs the difference is between the vector $\sum_i e_{ii}$ and the $N$ vectors $e_{ii}$. Every partition vector is unchanged by a simultaneous permutation of the indices. For $N\geq2$ the vector $e_{11}$ fails this test. Thus neither torus is easy.
+
+Our answer to (2) is to keep the very same partitions and separate the terms of their sums. For an arbitrary easy quantum group the partitions can have larger blocks. In a partition vector we sum over all indices which are constant on each block. In the unitary case the legs also carry signs, indicating copies of $u$ or $\bar u$.
+
+\begin{introthm}\label{introC}
+Let $G$ be an easy quantum group with diagonal torus $T$. In any tensor product of the fundamental representation $u$ and its conjugate, take the partition vectors spanning the fixed space of $G$. In the standard tensor basis $e_I$ we have
+\[
+ Fix_T=span\{e_I:e_I\text{ occurs in at least one of these vectors}\}.
+\]
+The same rule gives all the intertwiner spaces of $T$, by taking the individual matrix units occurring in the partition maps of $G$.
+\end{introthm}
+
+\subsection*{Where the parameter comes from}
+
+We can now see the connection with (1). The expectation of a word in the signs is $1$ if the word reduces to the identity and $0$ otherwise. This is precisely the test for the corresponding basis vector to be fixed by the torus. Thus to compute the $4$th moment we count the words in our pictures and divide by $N^2$. The words $ijij$ with $i\ne j$ disappear when we remove the crossing. But what happens to $iiii$?
+
+This word occurs in all $3$ pictures, and in both pictures that we keep. By Theorem C we must count it just once in either case. There are $N$ such words. Thus for the independent sum $X_N$ and the free sum $Y_N$ we get
+\[
+ E(X_N^4)=\frac{3N^2-2N}{N^2}=3-\frac2N,\qquad
+ E(Y_N^4)=\frac{2N^2-N}{N^2}=2-\frac1N.
+\]
+Each subtraction identifies the indices $i,j$ of $2$ pairs. We indicate it by drawing a link between them. Before summation the link has weight $-\delta_{ij}$, and after averaging we get
+\[
+ \frac{1}{N^2}\sum_{i,j}(-\delta_{ij})=-\frac1N=b.
+\]
+This is where the answers to (1) and (2) meet. We prove that the calculation with links works in every degree. Keeping the indices gives the torus calculation of Theorem C. Summing them gives $b=-1/N$, hence $s=1/N$ in Theorem B. In particular, if $\mu_N$ is the law of $X_N$ and $\gamma$ is the standard Gaussian, we have $\mu_N^\oplus\to\gamma^+$ as the links disappear.
+
+\subsection*{Recognizing the tori by their moments}
+
+We can even go backwards. Replace the equal coefficients $1/\sqrt N$ by coordinates $x_i$ on a sphere. Where do we still get the free $4$th moment $2-1/N$? Where does the $4$th moment still drop by $1-1/N$? These $2$ tests give precisely the $2$ tori.
+
+\begin{introthm}\label{introD}
+Let $x_1,\ldots,x_N$ be selfadjoint elements of a unital $C^*$-algebra with $\sum_i x_i^2=1$. Put $X=\sum_i x_i\otimes g_i$ and $Y=\sum_i x_i\otimes g_i^+$, with independent and free signs respectively. Taking expectation over the signs alone, we have
+\[
+ \begin{aligned}
+ E(Y^4)=2-1/N&\iff x_i^2=1/N,\\
+ E(X^4)-E(Y^4)=1-1/N&\iff x_i^2=1/N,\quad x_ix_j=x_jx_i,
+ \end{aligned}
+\]
+where the relations on the right hold for all $i,j$.
+\end{introthm}
+
+Indeed the first row says that the $\sqrt N x_i$ are arbitrary signs, giving the free torus. The second requires these signs to commute, giving the classical torus.
+
+We also consider the converse problems suggested by (1) and (2). Given $2$ laws, can we recognize a Meixner pair directly from their orthogonal polynomials? It suffices to compare the exponential generating function $\mathcal P$ of the classical monic polynomials and the ordinary generating function $\mathcal Q$ of the free ones. For centered laws of variance $1$ with infinite support and all moments, the test is $z\partial_z\log\mathcal P=1-1/\mathcal Q$.
+
+In the same spirit, can we recover an easy group from its diagonal torus? The orthogonal group $O_N$ and the signed permutation group $H_N$ have the same diagonal torus. We show that changing basis on just $5$ coordinates, by the Fourier matrices of orders $3$ and $2$, allows us to recover the category of an easy family as $N$ varies.
+
+The paper is organized as follows. Sections 1 and 2 answer questions (1) and (2), and Section 3 brings them together. Sections 4-6 deal with transforms, variances and orthogonal polynomials. Sections 7-9 concern positivity, the choice of parameter and interpolation. Sections 10-12 return to the tori, the fixed vectors of graph products and the equations of the spheres.
+
+\medskip
+
+\noindent{\bf Acknowledgements.} We would like to thank Claude for a very useful referee report and for suggesting the question about the number of colors in Section 11.
+
+\section{Extending the Bercovici-Pata bijection}
+
+Let $g_1,\ldots,g_N$ be independent variables taking the values $1,-1$ with equal probabilities, and let $g_1^+,\ldots,g_N^+$ be their free analogues. We are interested in
+\[
+ X_N=\frac{g_1+\ldots+g_N}{\sqrt N},\qquad
+ Y_N=\frac{g_1^++\ldots+g_N^+}{\sqrt N}.
+\]
+For $N=1$ the laws coincide. For $N=2$ the first law has $3$ atoms, and the second is an arcsine law. For $N\to\infty$ we have the classical and free central limit theorems.
+
+Let us compute the first moment which sees the difference. A product of $4$ signs has expectation $1$ when all $4$ indices agree. With $2$ distinct indices $i,j$, each used twice, we have
+\[
+ \begin{array}{|c|c|c|c|}\hline
+  \text{word}&iijj&ijji&ijij\\ \hline
+  \text{independent}&1&1&1\\ \hline
+  \text{free}&1&1&0\\ \hline
+ \end{array}
+\]
+Indeed the last free word is alternating in centered variables. In each column we have $N(N-1)$ choices for the ordered pair $(i,j)$. Thus
+\[
+ E(X_N^4)=\frac{N+3N(N-1)}{N^2}=3-\frac{2}{N},\qquad
+ E(Y_N^4)=\frac{N+2N(N-1)}{N^2}=2-\frac{1}{N}.
+\]
+In the limit we simply lose one pairing. At finite $N$ we must take care of the $N$ words $iiii$, which are still there. This is the reason for keeping $1/N$ in the calculation.
+
+\subsection*{Cumulants and transforms}
+
+Let us compare the cumulants. For a centered law of variance $1$ we subtract $3$ to obtain its classical cumulant of order $4$, and $2$ to obtain its free cumulant of order $4$. Thus our calculation reads
+\[
+ k_4(X_N)=-\frac{2}{N},\qquad \kappa_4(Y_N)=-\frac{1}{N}.
+\]
+In the limit the cumulants agree. At finite $N$ their difference is $1/N$. We would like to understand both statements in arbitrary degree.
+
+Write $P(n)$ for the partitions of $1,\ldots,n$ and $NC(n)$ for those in which distinct blocks do not interlace. For a law $\mu$ with all moments, the classical and free cumulants are defined by
+\[
+ m_n(\mu)=\sum_{\pi\in P(n)} k_\pi(\mu)
+          =\sum_{\pi\in NC(n)}\kappa_\pi(\mu),\qquad
+ k_\pi(\mu)=\prod_{V\in\pi}k_{|V|}(\mu),
+\]
+and similarly for $\kappa_\pi$. In either sum the term from the partition with one block is the only one involving a cumulant of order $n$. Thus the formulas work both ways, even for a formal sequence with $m_0=1$.
+
+The Bercovici-Pata rule is to take the classical cumulants of $\mu$ as the free cumulants of $\mu^+$. In other words,
+\[
+ k_n(\mu)=\kappa_n(\mu^+)=c_n,\qquad n\geq1.
+\]
+We use the Fourier transform $F_\mu$ and the Cauchy transform $G_\nu$. With $F_\mu(t)=\int e^{itx}\,d\mu(x)$ and $G_\nu(u)=\int (u-x)^{-1}\,d\nu(x)$, put
+\[
+ K_\mu(z)=\log F_\mu(-iz),\qquad
+ R_\nu(z)=G_\nu^{\langle-1\rangle}(z)-\frac1z .
+\]
+Here we invert $G_\nu$ at infinity. The cumulant identity becomes \cite{fp}
+\[
+ K_\mu(z)=\sum_{n\geq1}c_n\frac{z^n}{n!}
+ \quad\longleftrightarrow\quad
+ zR_{\mu^+}(z)=\sum_{n\geq1}c_nz^n.
+\]
+On the left, exponentiating $K_\mu$ gives the exponential moment series by the formula for partitions. On the right, separating the block containing $1$ in a noncrossing partition leaves one interval for each of its legs. Thus the ordinary moment series $L(z)$ of $\mu^+$ satisfies
+\[
+ L(z)=1+\sum_{n\geq1}c_n(zL(z))^n .
+\]
+Putting $w=zL(z)=G_{\mu^+}(1/z)$ gives $1/z=1/w+R_{\mu^+}(w)$, as claimed.
+
+These are formal identities. Since moments need not determine a law, we return below to the bijection on probability measures.
+
+\subsection*{The Meixner parameters}
+
+What replaces the equality of cumulants when we pass from $\mu=M(a,b)$ to $\mu^\oplus$? Writing $K=K_\mu$ and $R=R_{\mu^\oplus}$, we have
+\[
+ K''=1+aK'+b(K')^2,\qquad R=z(1+aR+bR^2).
+\]
+In other words, the same quadratic polynomial occurs on both sides. See Bo\.zejko and Bryc \cite{bb} and the calculation in Section 4. Expanding at zero gives
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ n&2&3&4\\ \hline
+ k_n(\mu)&1&a&a^2+2b\\ \hline
+ \kappa_n(\mu^\oplus)&1&a&a^2+b\\ \hline
+ \end{array}
+\]
+so the first correction is $-b$. At $b=0$ we get $k_{n+2}(\mu)=\kappa_{n+2}(\mu^\oplus)=a^n$ for every $n\geq0$. This explains the agreement of the $2$ rules for the Gaussian and Poisson families.
+
+For clarity let us specify the range of $a,b$. We center and normalize to variance $1$. With $P_0=1$, $P_1=x$ the monic orthogonal polynomials satisfy
+\[
+ xP_n=P_{n+1}+\alpha_nP_n+\beta_nP_{n-1},\qquad n\geq1.
+\]
+The lists of Anshelevich and M{\l}otkowski \cite{am} and Bo\.zejko and Bryc \cite{bb} read
+\[
+ \begin{array}{|c|c|c|}\hline
+ &\alpha_n&\beta_n\\ \hline
+ \text{classical Meixner}&na&n(1+(n-1)b)\\ \hline
+ \text{free Meixner}&a&1+b\,1_{\{n\geq2\}}\\ \hline
+ \end{array}
+\]
+with the recurrence stopping at the first zero of $\beta_n$. In both cases $a$ is real. Freely we can take $b\geq-1$. Classically, if $b<0$, the recurrence must stop before a negative coefficient appears. Thus the allowed classical values are
+\[
+ \mathcal B=[0,\infty)\cup\{-1/N:N=1,2,\ldots\}.
+\]
+For $b\in\mathcal B$ the $2$ rows give $\mu$ and $\mu^\oplus$. For $a=0$, $b=-1/N$ we recover the laws of $X_N,Y_N$. We will see both recurrences directly by counting words.
+
+\subsection*{Convolution powers}
+
+Why do the cumulants agree in the limit? Write $*$ for addition of independent variables and $\boxplus$ for addition of free variables at the level of laws. Classical cumulants add under $*$ and free cumulants add under $\boxplus$. Thus for the law $\lambda_N$ of one summand we have
+\[
+ k_n(\lambda_N^{*N})=N k_n(\lambda_N),\qquad
+ \kappa_n(\lambda_N^{\boxplus N})=N\kappa_n(\lambda_N).
+\]
+If the classical sums converge in moments, each $k_n(\lambda_N)$ is $O(1/N)$. In the moment formula every partition with $2$ or more blocks contributes $O(1/N^2)$. Thus $m_n(\lambda_N)=O(1/N)$ for $n\geq1$, and the same holds for $\kappa_n(\lambda_N)$ by induction. Both expressions above differ from $Nm_n(\lambda_N)$ by $O(1/N)$.
+
+A law is infinitely divisible if it has an $N$th convolution root for every $N$. Denote the $2$ classes by $ID(*)$ and $ID(\boxplus)$. Bercovici and Pata \cite{bp} give a bijection $\mu\to\mu^+$ between them, characterized for arbitrary probability measures $\lambda_N$ by
+\[
+ \lambda_N^{*N}\to\mu\qquad\Longleftrightarrow\qquad
+ \lambda_N^{\boxplus N}\to\mu^+
+\]
+for $\mu\in ID(*)$, with weak convergence on both sides. This is the general form of the result, without any moment assumption.
+
+\subsection*{Keeping the number of summands}
+
+At finite $N$ the terms which we just discarded matter. Suppose we know the moments of the classical sum $\mu$ and the number $N$. To recover one summand we divide the $k_n(\mu)$ by $N$. We compute the free cumulants of this summand and multiply them by $N$. Writing $s=1/N$ gives the operation
+\[
+ \boxed{\quad \Lambda_s\mu=(\mu^{*s})^{\boxplus 1/s},\qquad s\ne0.\quad}
+\]
+On moment sequences the exponents just multiply the respective cumulants, so $s$ can be any nonzero real number. Let us see what happens at $s=0$.
+
+For a partition $\pi$ let $\bar\pi$ be the smallest noncrossing partition coarser than $\pi$. We get it by merging crossing blocks until there are no crossings left. Write $|\pi|$ for the number of blocks and $1_n$ for the one-block partition. We call $\pi$ connected if $\bar\pi=1_n$.
+
+\begin{prop}\label{connected}
+For a moment sequence $\mu$ with $m_0=1$, the operation $\Lambda_s$ is polynomial in $s$ in each degree. We have
+\[
+ \begin{aligned}
+ \kappa_n(\Lambda_s\mu)&=\sum_{\bar\pi=1_n}s^{|\pi|-1}k_\pi(\mu),\\
+ m_n(\Lambda_s\mu)&=\sum_{\pi\in P(n)}s^{|\pi|-|\bar\pi|}k_\pi(\mu)
+ \end{aligned}
+\]
+for $n\geq1$. In particular $\kappa_n(\Lambda_0\mu)=k_n(\mu)$.
+\end{prop}
+\begin{proof}
+Lehner's formula \cite{leh} expresses a free cumulant as the sum of classical cumulant products over the connected partitions. Indeed, group the classical moment sum according to $\bar\pi$. Inside its blocks we can independently choose connected partitions. This is the free moment formula with the indicated cumulants.
+
+Apply this calculation to $\mu^{*s}$. Each block contributes a factor $s$, and division by $s$ gives the first formula. Expanding the free moment sum gives the second, since we divide once for each block of $\bar\pi$.
+\end{proof}
+
+In particular $\Lambda_0\mu=\mu^+$ in moments for $\mu\in ID(*)$ with all moments. At $s=1$ we have the identity, and for $s=1/N$ we have
+\[
+ \Lambda_{1/N}(\lambda^{*N})=\lambda^{\boxplus N}.
+\]
+
+For compactly supported $\lambda$ this determines the law. In general we retain the increment when passing from moments to measures. For a Gaussian input the weights on pairings are those of Bo\.zejko and Speicher \cite{bs}. Benaych-Georges and Cabanal-Duvillard \cite{bg} obtain another interpolation. The exponent in their Proposition 3.4 counts cyclic changes of blocks within connected components.
+
+In degree $4$ there is exactly one connected partition besides the one-block partition, namely the crossing pairing. Hence
+\[
+ \kappa_4(\Lambda_s\mu)=k_4(\mu)+s k_2(\mu)^2.
+\]
+For the signs this gives $s=1/N$. For a Meixner law $\mu=M(a,b)$ we need the correction $-b$ found above, so the only candidate for $\Lambda_s\mu=\mu^\oplus$ is $s=-b$. Does this work in every degree? Could a different $s$ give a free Meixner law with different parameters?
+
+\begin{thm}\label{matching}
+Let $\mu=M(a,b)$ with $b\in\mathcal B$, and let $\nu$ be a free Meixner law of parameters $A,B$ with $B\geq-1$. For any real $s$ we have
+\[
+ \Lambda_s\mu=\nu
+ \quad\Longleftrightarrow\quad s=-b,\quad A=a,\quad B=b
+\]
+as moment sequences. Thus $\Lambda_{-b}\mu=\mu^\oplus$ is the unique free Meixner solution.
+\end{thm}
+\begin{proof}
+First take $s=-b$ with $b\ne0$. To compute the intermediate power put $K=K_\mu$ and $f=\exp(-bK)$. The quadratic term cancels on differentiating twice, giving
+\[
+ f''=af'-bf,\qquad f(0)=1,\qquad f'(0)=0.
+\]
+Thus the moments satisfy the recurrence coming from $x^2=ax-b$. Their Cauchy series is $(z-a)/(z^2-az+b)$. Write $R_0$ for the free cumulant series of this intermediate sequence. Substituting $z=1/w+R_0(w)$ and equating the Cauchy series to $w$ gives
+\[
+ R_0=w(-b+aR_0-R_0^2).
+\]
+Dividing by $-b$ gives exactly the desired free equation. At $b=0$ we have $k_{n+2}=\kappa_{n+2}=a^n$ directly from the $2$ recursions.
+
+Conversely, we must decide whether the intermediate classical and free powers can agree with different parameters. For $G_\eta(z)=\sum_{n\geq0}m_n(\eta)z^{-n-1}$ compare
+\[
+ \frac{z-1/G_{\mu^{*u}}(z)}{u},\qquad
+ \frac{z-1/G_{\nu^{\boxplus u}}(z)}{u}.
+\]
+Each coefficient is a polynomial in $u$ since the numerators vanish at $u=0$. At $u=s\ne0$ equality is equivalent to equality of the intermediate powers. At $u=0$ the coefficients are $k_{n+2}$ and $\kappa_{n+2}$, so the same test works.
+
+For integer powers the variance becomes $u$, with the other parameters unchanged in the convolution recurrences of Anshelevich and M{\l}otkowski \cite{am}. The expressions above remove the first level of the Jacobi continued fractions and divide out the variance. The remaining lists, valid for all $u$ by polynomial continuation, are
+\[
+ \begin{array}{|c|c|c|}\hline
+ &\text{diagonal}&\text{squares of off-diagonal entries}\\ \hline
+ * &a,2a,3a,\ldots & 2(u+b),3(u+2b),4(u+3b),\ldots\\ \hline
+ \boxplus &A,A,A,\ldots &u+B,u+B,u+B,\ldots\\ \hline
+ \end{array}
+\]
+A continued fraction determines its entries up to the first zero square, by successive inversion and division. Hence $A=a$ and $2(s+b)=s+B$. If the latter value is nonzero, all the free squares are nonzero. We would then have
+\[
+ 2(s+b)=3(s+2b)=4(s+3b),
+\]
+forcing $s=b=0$, a contradiction. Thus $s=-b$ and $B=b$.
+\end{proof}
+
+\subsection*{A bijection on laws}
+
+Let us now forget the parameter. Denote by $\mathcal B_*$ the set of laws $\lambda^{*N}$ with $\lambda$ supported on exactly $2$ points, $N\geq1$, and by $\mathcal B_{\boxplus}$ the corresponding set of laws $\lambda^{\boxplus N}$. We allow arbitrary locations and scales.
+
+\begin{thm}\label{extension}
+There is a bijection
+\[
+ ID(*)\cup\mathcal B_*\ \to\ ID(\boxplus)\cup\mathcal B_{\boxplus}
+\]
+given by $\mu\to\mu^+$ on $ID(*)$ and by $\mu\to\mu^\oplus$ on $\mathcal B_*$, where $(\lambda^{*N})^\oplus=\lambda^{\boxplus N}$. The unions are disjoint. The bijection matches the Meixner pairs exactly for $b\leq0$. This is maximal if we keep all of Bercovici-Pata.
+\end{thm}
+\begin{proof}
+We center and normalize the sum. One summand then has mean $0$, variance $1/N$ and satisfies $x^2=ax+1/N$ for some $a$. Conversely this relation and the mean determine a law on $2$ points for every $a$. The preceding calculation with $b=-1/N$ gives exactly $\mu,\mu^\oplus$ with $\mu=M(a,-1/N)$. On either side the cumulants of orders $3,4$ recover $a,b$. This proves bijectivity between the added families.
+
+To check disjointness, write a centered variable of variance $1$ as a sum of $m$ copies of a variable $Y$. Write $c_3,c_4$ for the cumulants of the sum, using the convolution in question. Expanding a square, we get
+\[
+ mE\big((Y^2-c_3Y-1/m)^2\big)
+ =\begin{cases}
+ c_4-c_3^2+2/m&\text{classically},\\
+ c_4-c_3^2+1/m&\text{freely}.
+ \end{cases}
+\]
+Here the sums under consideration have compact support, and so do the roots. Classically this follows by bounding the other summands. Freely the inverse Cauchy transform of the root is $1/w+R(w)/m$ near $0$, with $R$ analytic there for the sum. Inversion gives a convergent real Laurent series at infinity, hence compact support by Stieltjes inversion.
+
+If roots exist for every $m$, we get $c_4-c_3^2\geq0$. The added families give $-2/N$ and $-1/N$, respectively. At $b=0$ the laws are the Gaussian and Poisson types, for which $\mu^+=\mu^\oplus$. Finally every $M(a,b)$ with $b>0$ is classically infinitely divisible, as we also prove in Section 7. Its $4$th cumulant differs from the required free one by $b$.
+\end{proof}
+
+For the centered exponential $\mu=M(2,1)$ we get $\kappa_4(\mu^+)=6$ and $\kappa_4(\mu^\oplus)=5$. There are therefore $2$ answers to our first question. On ordinary laws Theorem~\ref{extension} gives the precise extent of the agreement. If we keep the parameter, Theorem~\ref{matching} covers the entire family. We now turn to the geometric meaning of an individual summand.
+
+\section{Easy quantum groups and their diagonal tori}
+
+Let us put the signs back on the diagonal of a matrix. For the orthogonal group and its free analogue we have
+\[
+ \begin{array}{|c|c|c|}\hline
+   G&O_N&O_N^+\\ \hline
+   T&\widehat{\mathbb Z_2^N}&\widehat{\mathbb Z_2^{*N}}\\ \hline
+   \text{diagonal entries}&\text{independent signs}&\text{free signs}\\ \hline
+ \end{array}
+\]
+Indeed on setting $u_{ij}=0$ for $i\ne j$ the orthogonality relations reduce to $g_i=g_i^*$, $g_i^2=1$, where $g_i=u_{ii}$. In the classical case we have in addition $g_i g_j=g_j g_i$. The Haar state on a group dual takes the value $1$ on the identity and $0$ on all the other group elements. Thus our $2$ sums of signs are the normalized characters of the $2$ tori.
+
+Why is the second row a problem? For an easy quantum group every ordinary permutation matrix belongs to its classical version. Indeed simultaneous permutation of the indices leaves every partition tensor invariant. A diagonal subgroup cannot contain all permutations for $N\geq2$. So looking for another category of ordinary partitions for $T$ will never work.
+
+\subsection*{Partition tensors and their summands}
+
+For a multi-index $I=(i_1,\ldots,i_k)$ write $e_I=e_{i_1}\otimes\ldots\otimes e_{i_k}$. The partition $\ker I$ groups equal indices. To a partition $\pi$ we associate
+\[
+ \xi_\pi=\sum_{\pi\leq\ker I}e_I.
+\]
+The condition means that the indices agree on every block. They may also agree on different blocks. Here is the calculation for the $3$ pairings on $4$ points,
+\[
+\begin{tikzpicture}[x=.79cm,y=.73cm,baseline=0pt]
+ \begin{scope}
+ \draw[blue!70!black,thick] (0,0) arc(180:0:.5) (2,0) arc(180:0:.5);
+ \end{scope}
+ \draw[blue!70!black,thick] (6,0) arc(180:0:1.5) (7,0) arc(180:0:.5);
+ \draw[blue!70!black,thick] (12,0) arc(180:0:1);
+ \draw[magenta,thick] (13,0) arc(180:0:1);
+ \foreach \p/\a/\b/\c/\d in {0/i/i/j/j,6/i/j/j/i,12/i/j/i/j}{
+ \begin{scope}[shift={(\p,0)}]
+ \foreach \x/\y in {0/\a,1/\b,2/\c,3/\d} \fill (\x,0) circle (1.5pt) node[below=1.5pt] {$\y$};
+ \end{scope}}
+ \node at (1.5,-1.28) {$\displaystyle\sum_{ij}e_{iijj}$};
+ \node at (7.5,-1.28) {$\displaystyle\sum_{ij}e_{ijji}$};
+ \node at (13.5,-1.28) {$\displaystyle\sum_{ij}e_{ijij}$};
+\end{tikzpicture}
+\]
+For $O_N$ we take the span of the $3$ sums. For $O_N^+$ we take the span of the first $2$. For the tori we take the span of the individual summands in the corresponding lists. This is precisely the calculation of Section 1.
+
+A useful check is to count dimensions. For $N\geq2$ we obtain
+\[
+ \begin{array}{|c|c|c|}\hline
+ \dim Fix(u^{\otimes4})&\text{classical}&\text{free}\\ \hline
+ \text{orthogonal group}&3&2\\ \hline
+ \text{diagonal torus}&3N^2-2N&2N^2-N\\ \hline
+ \end{array}
+\]
+For the groups the sums are independent, as seen by taking $i\ne j$ in each column. For the tori we count $e_{iiii}$ just once. Dividing the second row by $N^2$ gives the $4$th moments of $X_N,Y_N$.
+
+\subsection*{The general statement}
+
+We use the formalism of \cite{liberation,finalpush}. A word $\epsilon$ in $+,-$ specifies a tensor product $u^\epsilon$ of copies of $u,\bar u$, taken in the given order. For a partition $\pi$ with upper and lower legs we denote by $T_\pi$ the matrix whose $(J,I)$ entry is $1$ if the indices are constant on every block and $0$ otherwise. With only lower legs we recover $\xi_\pi$.
+
+An easy family $G_N$ is specified by a category $D$ of partitions, according to
+\[
+ Hom_{G_N}(u^\epsilon,u^\eta)=span\{T_\pi:\pi\in D(\epsilon,\eta)\}.
+\]
+The category contains the identities and duality pairings and is closed under tensor products, vertical composition and adjoints. To obtain the diagonal torus we use the full coordinate algebra and impose $u_{ij}=0$ for $i\ne j$. Thus $u$ restricts to $diag(g_1,\ldots,g_N)$ with group-like unitaries $g_i$.
+
+On the diagonal each nonzero entry of an intertwiner gives a word equality \cite[Section 12]{crossed}. Write $g_I^\epsilon=g_{i_1}^{\epsilon_1}\ldots g_{i_k}^{\epsilon_k}$, with $g_i^+=g_i$ and $g_i^-=g_i^{-1}$. Thus the diagonal group has the relations
+\[
+ g_I^\epsilon=g_J^\eta
+ \quad\text{whenever}\quad (T_\pi)_{JI}=1
+\]
+for each defining partition $\pi$. Does a single partition suffice for every equality? For orthogonal easy groups see Raum and Weber \cite{rw1,rw2}, in particular Lemmas 4.1-4.2 of \cite{rw2}. For the unitary group-theoretical case see Maa{\ss}en \cite{maa}, Chapter 4. Here is the general formula.
+
+\begin{thm}\label{support}
+Let $G_N$ be easy with category $D$ and diagonal torus $T$. Then
+\[
+ Fix_T(u^\epsilon)=span\{e_I:\pi\leq\ker I\text{ for some }\pi\in D(\epsilon)\}.
+\]
+More generally, with $\mathcal A_k$ the algebra of diagonal matrices on $(\mathbb C^N)^{\otimes k}$, we have
+\[
+ \boxed{\quad Hom_T(u^\epsilon,u^\eta)
+ =span\big(\mathcal A_l\,Hom_{G_N}(u^\epsilon,u^\eta)\,\mathcal A_k\big).\quad}
+\]
+Here $k=|\epsilon|$, $l=|\eta|$. Both assertions hold in every dimension.
+\end{thm}
+\begin{proof}
+Relate $2$ indexed words when a partition in $D$ has entry $1$ there. Identities and reflection give reflexivity and symmetry. For transitivity suppose that $\pi$ relates $I,J$ and $\sigma$ relates $J,K$. In the product
+\[
+ (T_\sigma T_\pi)_{KI}=\sum_L (T_\sigma)_{KL}(T_\pi)_{LI}
+\]
+the term $L=J$ is $1$ and all the others are $\geq0$. Stacking the partitions and removing the closed loops gives a partition in $D$ whose matrix is a positive multiple of this product.
+
+Juxtaposition gives compatibility with concatenation. The empty word is a unit and the cups supply inverses. Thus the quotient of words by this relation is already a group. It has exactly the presentation above, since the maps of $D$ all intertwine and the defining relations are included.
+
+Between diagonal representations the matrix unit $E_{JI}$ intertwines precisely when the words are equal. We have just seen that in this case
+\[
+ E_{JJ} T_\pi E_{II}=E_{JI}
+\]
+for some $\pi$ on these same legs. This proves the formula. Taking the upper word empty gives the assertion on fixed vectors.
+\end{proof}
+
+We can phrase this without choosing a spanning list. Let $P_G(\epsilon)$ be the orthogonal projection onto the fixed vectors, and let $E_{diag}$ keep its diagonal. We have
+\[
+ P_T(\epsilon)=supp\, E_{diag}(P_G(\epsilon)).
+\]
+Indeed the diagonal entries are $\|P_G e_I\|^2$. The support projection replaces every strictly positive entry by $1$. Thus no independence assumption on the partition tensors is needed.
+
+For the real and complex groups the answer is as follows. In the complex case we pair opposite signs. We write $F_N$ here for the free group on $N$ generators.
+\[
+ \begin{array}{|l|c|c|}\hline
+  &\text{all pairings}&\text{noncrossing pairings}\\ \hline
+  \text{span of the sums}&O_N&O_N^+\\ \hline
+  \text{span of their coordinates}&\widehat{\mathbb Z_2^N}&\widehat{\mathbb Z_2^{*N}}\\ \hline
+  \text{span of the sums, opposite signs}&U_N&U_N^+\\ \hline
+  \text{span of their coordinates, opposite signs}&\widehat{\mathbb Z^N}&\widehat{F_N}\\ \hline
+ \end{array}
+\]
+For the half-liberated orthogonal group the pairings join odd to even positions. On its torus the test is therefore that each index occur as often in odd as in even positions. In all these examples the order of the operations matters. We choose the pairings first, then take the union of their supports.
+
+\subsection*{Between the group and the torus}
+
+We can also separate some of the coordinates and leave the others together. Split the indices into cells $I_a$, with coordinate projections $P_a$, and impose $P_au=uP_a$. For example, with $N=4$ and cells $\{1,2\},\{3,4\}$ the matrix has the form
+\[
+ u=\begin{pmatrix}
+ u_{11}&u_{12}&0&0\\
+ u_{21}&u_{22}&0&0\\
+ 0&0&u_{33}&u_{34}\\
+ 0&0&u_{43}&u_{44}
+ \end{pmatrix}.
+\]
+Write $P_{\bf a}$ for the tensor product of the projections in a cell word. For related colored partition constructions see Freslon \cite{fres} and Gromada \cite{grom}.
+
+\begin{prop}
+For this block diagonal subgroup the intertwiners are the linear span of
+\[
+ P_{\bf b}T_\pi P_{\bf a},\qquad \pi\in D(\epsilon,\eta),
+\]
+over arbitrary cell words of the indicated lengths. A single cell recovers the easy group and singleton cells recover its diagonal torus.
+\end{prop}
+\begin{proof}
+Each displayed map intertwines. The spans contain the original maps by summation and contain the added projections. They form a rigid tensor category. Indeed incompatible labels give zero and otherwise stacking contributes the size of the assigned cell for every closed component. Tensor products and reflection preserve the rule. Tannakian duality now gives the assertion.
+\end{proof}
+
+We have answered the second question by an operation on spaces of vectors. To see the connection with the first question, we must turn the union of supports into a sum in which every admissible word occurs exactly once.
+
+\section{Links between blocks}
+
+We now have $2$ descriptions of liberation. The probability calculation uses a number $s$, and the geometric calculation uses the indices on the legs of a partition. Let us see where the number is hidden in the indices.
+
+For the signs, write $\xi_{12|34}$ for the first pairing vector of Section 2, and similarly for the others. If we simply add the $3$ vectors, $e_{iiii}$ occurs $3$ times. Put $\xi_4=\sum_i e_{iiii}$. To count every word just once we must form
+\[
+ \begin{aligned}
+ C&=\xi_{12|34}+\xi_{14|23}+\xi_{13|24}-2\xi_4,\\
+ F&=\xi_{12|34}+\xi_{14|23}-\xi_4 .
+ \end{aligned}
+\]
+Why $2$ corrections in the first row and one in the second? On opening a pair while another is open we have the option of subtracting the terms where their indices agree. Here are all the possibilities on $4$ legs,
+\[
+\begin{tikzpicture}[x=.84cm,y=.73cm,baseline=0pt]
+ \draw[blue!70!black,thick] (0,0) arc(180:0:.5) (2,0) arc(180:0:.5);
+ \draw[blue!70!black,thick] (5.8,0) arc(180:0:1.5) (6.8,0) arc(180:0:.5);
+ \draw[blue!70!black,thick] (11.6,0) arc(180:0:1) (12.6,0) arc(180:0:1);
+ \foreach \p in {0,5.8,11.6}{
+ \begin{scope}[shift={(\p,0)}]
+ \foreach \x in {0,1,2,3} \fill (\x,0) circle (1.55pt);
+ \end{scope}}
+ \foreach \p in {5.8,11.6}
+ \draw[magenta,very thick,densely dashed] (\p,0) arc(180:360:.5);
+ \node at (1.5,-1.23) {$1$};
+ \node at (7.3,-1.23) {$1-\delta_{ij}$};
+ \node at (13.1,-1.23) {$1-\delta_{ij}$};
+\end{tikzpicture}
+\]
+where the $2$ solid pairs have indices $i,j$ and a dashed link represents the optional subtraction. We have put the dashed arcs underneath for visibility. In testing planarity we always draw all the arcs on the same side.
+
+Each unrestricted pair has $N$ possible indices, whereas a link leaves just one choice for the second index. Thus the weight of the link after summation is
+\[
+ \frac{\sum_{i,j=1}^N(-\delta_{ij})}{\sum_{i,j=1}^N1}=-\frac{1}{N}.
+\]
+We have found $b=-s$ of Section 1. We will now do this in arbitrary degree.
+
+\subsection*{The drawings}
+
+To include laws other than signs we allow blocks of all sizes. Choose a compactly supported probability measure $\rho$ and put
+\[
+ c_1=0,\qquad c_{k+2}=\int x^k\,d\rho(x),\qquad k\geq0.
+\]
+For $\rho=\delta_0$ only pairs contribute. For $\rho=\delta_a$ each extra visit to a block contributes $a$. We give the links a common weight $b$.
+
+\begin{defn}
+Take a partition of $1,\ldots,n$ without singletons. Draw a solid arc $(i,j)$ between each pair of consecutive points of a block. At the minimum $k$ of any block we may add one dashed arc $(i,k)$, choosing any solid arc $(i,j)$ with $i<k<j$. Give the drawing weight
+\[
+ b^{\#\text{ dashed arcs}}\prod_{V}c_{|V|}.
+\]
+Let $m_n^C$ sum these weights over all drawings, and $m_n^F$ sum them over the drawings with no crossings. Arcs sharing an endpoint do not cross. Both empty moments are $1$.
+\end{defn}
+
+For example, consider the $3$ possible choices at the start of the innermost pair below. The $3$rd drawing is excluded on the free side.
+\[
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,baseline=0pt]
+\foreach \p/\lab in {0/{1},7.5/{b},15/{b}}{
+\begin{scope}[shift={(\p,0)}]
+\foreach \i in {1,2,3}{
+\draw[thick] (\i,0) arc[start angle=180,end angle=0,radius={3.5-\i}];}
+\foreach \i in {1,...,6}{\fill (\i,0) circle(1.7pt) node[below=2pt,font=\scriptsize] {\i};}
+\node at (3.5,-1.15) {$\lab$};
+\end{scope}}
+\draw[magenta,very thick,densely dashed] (9.5,0) arc[start angle=180,end angle=0,radius=.5];
+\draw[magenta,very thick,densely dashed] (16,0) arc[start angle=180,end angle=0,radius=1];
+\end{tikzpicture}
+\]
+At the start of a block $V$, write $h_V$ for the number of solid arcs above its first point. If we sum out the dashed arcs, the factors contributed at this step are
+\[
+ \begin{array}{|c|c|c|}\hline
+ &\text{all drawings}&\text{planar drawings}\\ \hline
+ \text{factor}&1+b h_V&1+b\,1_{\{h_V>0\}} .\\ \hline
+ \end{array}
+\]
+Indeed in a noncrossing partition only the innermost covering arc is available. The resulting links cannot cross one another. If $(i,k)$ and $(j,l)$ crossed with $i<j<k<l$, the solid arc starting at $j$ would already cross $(i,k)$.
+
+The calculation of $-1/N$ above works with any number of links. Indeed a block can link back at most once, always to a block which started earlier. Thus the links form a forest on the blocks. If a drawing has $k$ blocks and $l$ links, equating the linked indices leaves $k-l$ independent choices of indices. Its total signed count is
+\[
+ (-1)^lN^{k-l}=N^k\left(-\frac{1}{N}\right)^l.
+\]
+This is the promised relation between the $2$ questions. In probability the links have weight $b$. On a torus we know what to put on a link before summing over the coordinates.
+
+For $b\in\mathcal B$ the drawings give $2$ laws $\mu,\nu$. We call them a linked pair and keep $b$ as part of the data. Positivity for general $\rho$ is proved in Sections 7 and 9. Where are the $2$ liberations? At $b=0$ the links disappear. Then $k_n(\mu)=c_n=\kappa_n(\nu)$, giving $\nu=\mu^+$. To obtain $\mu^\oplus$ we let the weight of a block of size $k$ be $a^{k-2}$ for $k\geq2$.
+
+\begin{prop}
+For $\rho=\delta_a$ and $b\in\mathcal B$, summing over all drawings gives the moments of $\mu=M(a,b)$ and summing over the planar drawings gives those of $\mu^\oplus$.
+\end{prop}
+\begin{proof}
+Read the vertices from left to right. We open, continue or close a block. A continuation has weight $a$, as a block of size $k$ has $k-2$ continuations. At height $h$ there are $h$ ways to continue or close a block, reduced to one in the planar case when $h>0$. Thus the total level weight is $ha$ or $a$, respectively, above height zero. The product of the up weight from $h-1$ and the down weight from $h$ is $h(1+(h-1)b)$ or $1+b\,1_{\{h\geq 2\}}$. Multiplication by $x$ in the monic recurrence gives precisely these path weights when we take the coefficient of $P_0$ in $x^nP_0$.
+\end{proof}
+
+\subsection*{Keeping or adding the terms}
+
+To pass from signs to phases we follow one coordinate until it returns to $1$. A sign comes back after $2$ visits. A phase with exponents $+,+,-,-$ comes back for the first time after $4$ visits. We will allow roots of unity as well.
+
+Fix $N$ and a cyclic group of order $r\in\{2,3,\ldots,\infty\}$, with $\mathbb Z_\infty=\mathbb Z$. The corresponding tori are the duals of $\mathbb Z_r^N$ and $\mathbb Z_r^{*N}$. Write $g_i$ for the canonical generators. A block is balanced when the sum of its signs is $0$ modulo $r$, with exact equality for $r=\infty$. Call it primitive when it is balanced and has no proper initial part of positive length which is balanced. At $r=2$ these blocks are simply pairs.
+
+Use the drawings above with primitive solid blocks. Write $[\pi,L]$ for the partition obtained by joining the blocks connected by the links in $L$. Let $P^{(r)}$ be the category of partitions with balanced blocks, and $NC^{(r)}$ its noncrossing part, using the usual sign reversal in moving legs between rows.
+
+\begin{thm}
+With all drawings for the direct product and planar drawings for the free product, we have
+\[
+ \boxed{\quad \sum_I h_T(g_I^\epsilon)e_I
+       =\sum_{(\pi,L)}(-1)^{|L|}\xi_{[\pi,L]} .\quad}
+\]
+Here $I$ ranges over multi-indices. Taken separately, the partitions on the right generate the categories $P^{(r)}$ and $NC^{(r)}$, respectively.
+\end{thm}
+\begin{proof}
+A dashed link contributes the negative of equality of its $2$ indices. The product of the solid and dashed equalities is the condition that the indices be constant on the blocks of $[\pi,L]$. To compute the coefficient of a given basis tensor, sum the possible links at each opening.
+
+In the classical case the first attempt to open a second block of an active index contributes $1-1=0$. Otherwise each index is divided into its successive first returns.
+
+In the free case only the innermost open block can supply a link. A new opening is forbidden exactly when its index is on top of the reduced word. A matching top index updates the last syllable and removes it when its exponent returns to zero. Thus in either case there is one surviving partition for a trivial word and none for any other word.
+
+All merged blocks are balanced. Connected components of a planar drawing give a noncrossing partition. Conversely take a balanced block with both signs. Rotate the word to put opposite signs first and last, and join these by an outer pair. Split the intervening word at its successive first returns. Link each of the resulting primitive blocks to the first point of the outer pair. These links are planar and the drawing is connected. Rotate back in the category.
+
+For a block of constant sign and length $mr$, take the outer primitive block on the first $r-1$ points and the last point. Fill the gap by consecutive $r$-blocks. Link their minima to the point $r-1$, where the solid arc $(r-1,mr)$ starts. This again produces one block. The constant sign case does not arise at infinite order. Inserting interval blocks now gives every noncrossing balanced partition. With crossings available we also have the flips from the crossing pairings, hence every balanced partition.
+\end{proof}
+
+For the $2$ basic geometries we obtain the following table. Here $H_N$ is the signed permutation group and $K_N=\mathbb T\wr S_N$. We use $K_N^+$ for the free reflection group with normal partial isometry entries. The table gives the quantum groups whose intertwiner categories are generated by the indicated tensors, and in the last row the groups whose fixed spaces are the indicated coordinate subspaces.
+
+\[
+ \begin{array}{|l|c|c|c|c|}\hline
+ & \multicolumn{2}{c|}{\text{signs}} & \multicolumn{2}{c|}{\text{phases}}\\ \hline
+ &\text{all}&\text{planar}&\text{all}&\text{planar}\\ \hline
+ \text{unlinked pairings}&O_N&O_N^+&U_N&U_N^+\\ \hline
+ \text{individual merged diagrams}&H_N&H_N^+&K_N&K_N^+\\ \hline
+ \text{coordinate support of the sum}&\widehat{\mathbb Z_2^N}&\widehat{\mathbb Z_2^{*N}}&\mathbb T^N&\widehat{F_N}\\ \hline
+ \end{array}
+\]
+
+Our calculation with signs at the start of the section had only negative corrections to the pairing sum. At $4$ equal indices the terms add up to $1$ in both cases. For the free phases on the word $+ + - -$ we have instead
+\[
+ F=\underbrace{\xi_{14|23}}_{\text{outer and inner pairs}}
+   -\underbrace{\xi_4}_{\text{one link}}
+   +\underbrace{\xi_4}_{\text{primitive block}}
+   =\xi_{14|23}.
+\]
+Thus the full sum loses the $+ + - -$ block. The alternating block is still visible on $+-+-$. This accounts for the distinction between imposing the individual diagrams and imposing their sum. For the free complex torus the affine symmetry requires partial isometries, while the separate diagrams require normal partial isometries. See \cite{tori,finalpush} for the distinction. The projection test concerns the torus itself, independently of the choice of affine symmetry.
+
+The half-liberated real torus can also be evaluated with these drawings. Use the signs $+,-,+,-,\ldots$ of the positions in the infinite order rule. The classical formula tests equal odd and even counts for every label, precisely the support criterion of Section 2. Its planar version tests the free real torus, since a noncrossing pairing necessarily joins opposite parities.
+
+Let us take stock of what we have proved. On the probability side we choose a weight for a link, which amounts to choosing how to compare the $2$ laws. On the geometric side the link is a subtraction on the diagonal. Keeping the separate diagrams, or adding them and taking coordinate support, gives different objects.
+
+There are now $2$ ways to continue. To compute the law of a sum we can forget the individual indices and use the transforms of the next section. To recover the quantum group from its tori we must remember which word supplied each term. We return to this in Section~10.
+
+\section{From the logarithm to the \texorpdfstring{$R$}{R}-transform}
+
+Given a classical law $\mu$, how do we compute the $R$-transform of its free partner? For $\mu^+$ we start with $\log F_\mu(-it)$ and drop the factorials \cite{fp}. For $\mu^\oplus$ we have to take $b$ into account. Let us do the calculation for an arbitrary linked pair $\mu,\nu$, keeping the weight $b$ fixed and assuming that $\rho$ has compact support.
+
+We use the conventions of Section 1. The series to be compared are
+\[
+ K(t)=\log F_\mu(-it)=\sum_{n\geq1}k_n(\mu)\frac{t^n}{n!},
+ \qquad
+ wR(w)=\sum_{n\geq1}\kappa_n(\nu)w^n .
+\]
+Thus $K=K_\mu$ and $R=R_\nu$. For brevity we put
+\[
+ M(t)=F_\mu(-it)=\int e^{ty}\,d\mu(y),\qquad
+ G_\eta(u)=\int\frac{d\eta(y)}{u-y}.
+\]
+In particular $G_\nu(1/w+R(w))=w$. At $b=0$ the coefficients $k_n(\mu)$ and $\kappa_n(\nu)$ coincide. What changes when we put back the links?
+
+Consider one block of size $4$ and the $3$ pairings. The first pairing has weight $1$ and the other $2$ have weight $1+b$. Of these last $2$ we keep just one on the free side. Thus
+\[
+ m_4(\mu)=c_4+3+2b,\qquad m_4(\nu)=c_4+2+b.
+\]
+We have to recover $c_4$ from $k_4(\mu)=c_4+2b$ and then form $\kappa_4(\nu)=c_4+b$. Let us look for a transform which does both operations in every degree.
+
+For $N$ summands we have $b=-1/N$ and the exponential moment series of one summand is $M^{1/N}$. Subtracting the constant term and multiplying by $N$ gives
+\[
+ N\big(M(t)^{1/N}-1\big)=\frac{1-M(t)^{-b}}{b}\ \to\ \log M(t).
+\]
+as $N\to\infty$. At finite $N$, after omitting the factorials, we must also change the variable.
+
+\begin{thm}
+For the pair $\mu,\nu$ obtained from the drawings, define $d_n$ and $T$ by
+\[
+ \frac{1-M(t)^{-b}}{b}=\sum_{n\geq1}d_n\frac{t^n}{n!},\qquad
+ T(z)=\sum_{n\geq1}d_n z^n,
+\]
+using $K(t)$ at $b=0$. We have
+\[
+ \boxed{\quad w=z(1-bT(z)),\qquad wR(w)=T(z).\quad}
+\]
+The formula is invertible for fixed $b$, and all the series converge near zero when $\rho$ has compact support.
+\end{thm}
+\begin{proof}
+Put $C(z)=\sum_{k\geq2}c_kz^k=zG_\rho(1/z)$. At $b=-1/N$ the $2$ laws are the classical and free sums of $N$ copies of the same law $\lambda$, with Boolean cumulants $c_k/N$. We give the counting argument in Section 9. The exponential moment series of $\lambda$ is $M^{-b}$, so its ordinary moment series is $1-bT$. By the Boolean moment formula, summing over successive intervals, we have
+\[
+ 1-bT(z)=1+(-bC(z))+(-bC(z))^2+\ldots=\frac{1}{1+bC(z)}.
+\]
+Now $G_\lambda(1/z)$ is $z$ times this series. On the other hand the free cumulants of $\lambda$ are those of $\nu$ divided by $N$. Thus
+\[
+ w=G_\lambda(1/z)=z(1-bT(z)),\qquad
+ \frac{1}{z}=\frac{1}{w}-bR(w).
+\]
+Multiplying the last equality by $w$ gives $wR(w)=T(z)$. We also obtain
+\[
+ T(z)=\frac{C(z)}{1+bC(z)},\qquad R(w)=\frac{C(z)}{z}.
+\]
+
+In each degree the drawings give polynomials in $b$. The same holds for all the operations above, as we see for the first one by expanding $(1-e^{-bK})/b$. Since we have proved the identities at every $-1/N$, they hold for every $b$. The inverse substitution is $z=w/(1-bwR(w))$.
+
+Finally $C$ is analytic near zero by compact support. The same follows for $T$ and then for $R$ by inversion, since $w'(0)=1$. The exponential series with coefficients $d_n$ is therefore entire. Recovering $M$ by the power $-1/b$, or by exponentiation at $b=0$, gives an analytic function near zero. Positivity and the bounds on the even moments give exponential integrability of $\mu$ near zero and compact support of $\nu$.
+\end{proof}
+
+We can see the difference between $\mu^+$ and $\mu^\oplus$ directly in this formula. For a general linked pair the first correction comes from $-bK(t)^2/2$. Since $K(t)$ starts with $t^2/2$, we get
+\[
+ d_4=k_4(\mu)-3b,\qquad
+ \kappa_4(\nu)=d_4+2b=k_4(\mu)-b.
+\]
+Indeed, the second correction comes from substituting $z=w+bw^3+\ldots$ in $T(z)$. The change of variable is essential even in degree $4$.
+
+\subsection*{Two examples}
+
+Let us try the formula on the normalized sum of $N$ independent signs. Here $\mu=M(0,-1/N)$ with $F_\mu(t)=\cos(t/\sqrt N)^N$. Thus
+\[
+ M(t)=\cosh(t/\sqrt N)^N,\qquad
+ \frac{1-M(t)^{-b}}{b}=N\big(\cosh(t/\sqrt N)-1\big).
+\]
+We have $d_{2k}=N^{1-k}$ for $k\geq1$ and the odd coefficients vanish. Dropping the factorials and changing variables gives
+\[
+ T(z)=\frac{z^2}{1-z^2/N},\qquad
+ w=\frac{z}{1-z^2/N},\qquad R(w)=z.
+\]
+Thus $R=R_{\mu^\oplus}$ satisfies $R=w(1-R^2/N)$. This is precisely the free Meixner equation with $a=0$, $b=-1/N$. In the limit $M(t)\to e^{t^2/2}$ and $R(w)\to w$, giving the Gaussian and the semicircle.
+
+Now take the centered exponential $\mu=M(2,1)$. Here both liberations are defined. To compute $\mu^\oplus$ we start with
+\[
+ M(t)=\frac{e^{-t}}{1-t},\qquad
+ 1-M(t)^{-1}=1-(1-t)e^t=\sum_{n\geq 2}(n-1)\frac{t^n}{n!}.
+\]
+Omitting the factorials gives a rational function. The theorem reads
+\[
+ T(z)=\frac{z^2}{(1-z)^2},\qquad
+ w=\frac{z(1-2z)}{(1-z)^2},\qquad R(w)=\frac{z}{1-2z}.
+\]
+Eliminating $z$ gives $R=w(1+R)^2$. For $\mu^+$ we start instead with $\log M(t)=-t-\log(1-t)$. The $2$ answers are therefore
+\[
+ R_{\mu^\oplus}(w)=w+2w^2+5w^3+\ldots,\qquad
+ R_{\mu^+}(w)=w+2w^2+6w^3+\ldots .
+\]
+Adding the contribution of the $2$ noncrossing pairings gives the $4$th moments $7$ and $8$ of the Introduction.
+
+\subsection*{From one series to the other}
+
+Let us spell out the relation with Theorem B. Given the moments of $\mu$ and a number $s$, we can compute those of $\nu=\Lambda_s\mu$ without knowing $\rho$ or drawing any partitions. The same calculation works with $b=-s$, as an identity of formal series.
+
+Indeed, for $s\ne0$ the intermediate sequence $\lambda$ of Section 1 satisfies
+\[
+ k_n(\lambda)=s k_n(\mu),\qquad \kappa_n(\lambda)=s\kappa_n(\nu).
+\]
+Thus $1+sT(z)$ is the ordinary moment series of $\lambda$. Computing $G_\lambda$ first from the moments and then from the free cumulants gives
+\[
+ w=z(1+sT(z)),\qquad \frac1z=\frac1w+sR_\nu(w).
+\]
+We recover $wR_\nu(w)=T(z)$. At $s=0$ the change of variable disappears, and the first step of the calculation becomes the logarithm.
+
+What if we want to go in the opposite direction? Suppose we are given the free law $\nu$. To recover $\mu$ we must put back the factorials. But to which coefficients should we attach them?
+
+Put $U(w)=wR_\nu(w)$. We first undo the change of variable by writing
+\[
+ z=\frac{w}{1+sU(w)},\qquad T(z)=U(w).
+\]
+Now insert the factorials. If $T(z)=\sum_{n\geq1}d_n z^n$, put $D(t)=\sum_{n\geq1}d_n t^n/n!$. The original series is
+\[
+ F_\mu(-it)=
+ \begin{cases}
+ (1+sD(t))^{1/s}&s\ne0,\\
+ \exp D(t)&s=0.
+ \end{cases}
+\]
+For a linked pair we can recover the block weights directly from the free law. Indeed the proof of Theorem 4.1 gives
+\[
+ C(z)=\frac{T(z)}{1+sT(z)}=zR_\nu(w),\qquad C(z)=zG_\rho(1/z).
+\]
+Thus we recover $\rho$ as well. This gives a bijection of the $2$ ranges for fixed $s$. We give the version without moments in Section 7.
+
+\subsection*{One equation with $2$ derivatives}
+
+There is another way to do the calculation, closer to the Meixner equations. The ordinary derivative sends $t^n/n!$ to $t^{n-1}/(n-1)!$. Which operation sends $t^n$ to $t^{n-1}$ for $n\geq1$ and kills constants? We are led to use
+\[
+ D_1 f(t)=f'(t),\qquad D_0 f(t)=\frac{f(t)-f(0)}{t}.
+\]
+In the Meixner case the equation for the mean is $Dm=1+am+bm^2$. To pass to arbitrary block weights, let $a$ vary with law $\rho$. The different equations have a common term, given by the average of their solutions.
+
+\begin{thm}\label{derivatives}
+For $D=D_1,D_0$ consider the system
+\[
+ Dg(t,x)=1+(x+b m(t))g(t,x),\qquad
+ g(0,x)=0,\qquad m(t)=\int g(t,x)\,d\rho(x).
+\]
+Its unique analytic solutions near zero give $m=K'$ for $D_1$ and $m=R$ for $D_0$.
+\end{thm}
+\begin{proof}
+On the classical side put $p=e^{-bK}$ and
+\[
+ v(t,x)=\int_0^t e^{x(t-u)}p(u)\,du.
+\]
+We have
+\[
+ \partial_t v=xv+p,\qquad p'=-b\int v(t,x)\,d\rho(x).
+\]
+The first formula follows by differentiation. To check the second, let $P$ be the ordinary series obtained from $p$ by omitting the factorials. By the first formula the corresponding series for $v$ is $zP/(1-xz)$. Thus the second formula amounts to $P-1=-bCP$, proved above.
+
+Dividing $v$ by $p$ now gives the solution $g_C$. Indeed the average of $v/p$ is $-p'/(bp)=K'$ for $b\ne0$, and differentiating the quotient gives the required equation. At $b=0$ we take the coefficientwise limit.
+
+On the free side $g_F(0,x)=0$, so $D_0g_F(w,x)=g_F(w,x)/w$. Solving the resulting linear equation with $m=R$ gives
+\[
+ g_F(w,x)=\frac{1}{1/w-x-bR(w)}.
+\]
+Since $1/w-bR(w)=1/z$, its average is $G_\rho(1/z)=C(z)/z=R(w)$, as required. Both systems determine their coefficients successively, and the formulas above give convergence.
+\end{proof}
+
+The $2$ specializations are now particularly simple. At $b=0$ we have
+\[
+ g_C(t,x)=\frac{e^{tx}-1}{x},\qquad g_F(t,x)=\frac{t}{1-tx},
+\]
+with value $t$ at $x=0$. Averaging gives $K_\mu^\prime$ and $R_{\mu^+}$, respectively. For arbitrary $b$ and $\rho=\delta_a$ we simply evaluate at $a$, recovering the equations for $\mu,\mu^\oplus$. We next ask how to recognize this last case by comparing the laws.
+
+\section{Comparing the variance functions}
+
+Given a linked pair $\mu,\nu$, how can we tell whether $\mu$ is Meixner and $\nu=\mu^\oplus$? Comparing the variances gives no information, since we normalized both of them to be $1$. The idea is to move the mean from $0$ to $m$ and compare the new variances.
+
+We use the exponential and Cauchy kernels of Bryc and Ismail \cite{bi} and Bryc \cite{bryc}. Given $m$ near zero, solve
+\[
+ K'(t)=m,\qquad R(w)=m.
+\]
+We have $t=m+O(m^2)$ and $w=m+O(m^2)$. With these choices put
+\[
+ E(m,y)=e^{ty-K(t)},\qquad Q(m,y)=\frac{1}{1-w(y-m)}.
+\]
+The following table gives the effect of multiplying the $2$ laws by their respective kernels,
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \text{measure}&\text{mass}&\text{mean}&\text{variance}\\ \hline
+ E(m,y)d\mu(y)&1&m&V_C(m)=K''(t)\\ \hline
+ Q(m,y)d\nu(y)&1&m&V_F(m)=m/w\\ \hline
+ \end{array}
+\]
+where $V_F(0)=1$ by continuity. The function $V_F$ is the variance function of the Cauchy-Stieltjes family of Bryc \cite{bryc}. The first row follows by differentiating $M(t)$. For the second row, $G_\nu(m+1/w)=w$ gives mass $1$. To check the last $2$ entries, integrate the identities
+\[
+ (y-m)Q=\frac{Q-1}{w},\qquad
+ (y-m)^2Q=\frac{(y-m)Q-(y-m)}{w}.
+\]
+Here we use the fact that $\nu$ itself is centered.
+
+For a Meixner pair, $K''=1+aK'+b(K')^2$ and $R=w(1+aR+bR^2)$ give exactly the same answer,
+\[
+ V_C(m)=V_F(m)=1+am+bm^2.
+\]
+For instance, take $a=0,b=-1/N$. On the classical side the new signs have a bias $m/\sqrt N$, so that their normalized sum has variance $1-m^2/N$. On the free side the same expression follows from $m=w(1-m^2/N)$.
+
+What happens for $\nu=\mu^+$ when $\rho$ is supported at $2$ points? With $b=0$ and $\rho=(\delta_{-1}+\delta_1)/2$, the last formulas of Section 4 give
+\[
+ K'(t)=\sinh t,\qquad R(w)=\frac{w}{1-w^2}.
+\]
+Solving for the variances gives
+\[
+ V_C(m)=\sqrt{1+m^2},\qquad
+ V_F(m)=\frac{1+\sqrt{1+4m^2}}{2}.
+\]
+The second variance is larger for every nonzero $m$ near zero. We will see that this is the general situation, and that equality at even one nonzero mean characterizes the Meixner pairs.
+
+\subsection*{The common interval of means}
+
+We keep $t$ in the interior of the interval where $M(t)$ is finite. On the free side we start with $u=m+1/w$ near infinity and move it towards the support of $\nu$, from the right for $m>0$ and from the left for $m<0$. These are the principal branches. We work on the common open interval of means reached in this way, including $0$. Put
+\[
+ h_C(m,x)=g_C(t,x),\qquad h_F(m,x)=g_F(w,x).
+\]
+The following observation expresses both variances as averages over the same law $\rho$.
+
+\begin{lem}\label{tilts}
+On the common interval of means, for $i=C,F$ we have
+\[
+ \int h_i(m,x)\,d\rho(x)=m,\qquad
+ V_i(m)=1+bm^2+\int xh_i(m,x)\,d\rho(x).
+\]
+In particular $V_F(m)=1+m R_\rho(m)+bm^2$ near zero.
+\end{lem}
+\begin{proof}
+Near zero we can integrate the equations of Theorem~\ref{derivatives}. The left sides give $K''(t)$ and $R(w)/w$, precisely our $2$ variances. On the free side we have
+\[
+ G_\rho(1/w-bm)=m,\qquad \frac{1}{w}-bm=\frac{1}{m}+R_\rho(m).
+\]
+Multiplication by $m$ gives the last assertion.
+
+The integral formula for $g_C$ continues throughout the stated interval, since $e^{-bK}$ stays strictly positive there. For the free branch take $m>0$. As a function of $u>\max supp\,\nu$ the mean is $m(u)=u-1/G_\nu(u)$. We have
+\[
+ m'(u)=1-\frac{\int (u-y)^{-2}\,d\nu(y)}
+                    {(\int (u-y)^{-1}\,d\nu(y))^2}<0
+\]
+by strict Cauchy-Schwarz. Thus $L(u)=u-(1+b)m(u)$ has positive derivative, since $b\geq-1$. Near infinity we know that $m(u)=G_\rho(L(u))$.
+
+If $L$ reached $\max supp\,\rho$ at an interior $u$, its local analytic inverse would continue $G_\rho$ across this endpoint with real values on the real axis. Stieltjes inversion excludes this. Hence $L>\max supp\,\rho$ throughout, proving the continuation. Reflection treats negative means.
+\end{proof}
+
+We can already see the first difference between the variances. Write $a=\int x\,d\rho(x)$ and $d=Var(\rho)$. In the mean variable the $2$ functions start as
+\[
+ h_C(m,x)=m+\frac{x-a}{2}m^2+O(m^3),\qquad
+ h_F(m,x)=m+(x-a)m^2+O(m^3).
+\]
+Indeed the respective second coefficients before the change of variable are $x/2$ and $x$, and taking the mean subtracts $a/2$ and $a$. By the lemma we obtain
+\[
+ \begin{split}
+ V_C(m)&=1+am+(b+d/2)m^2+O(m^3),\\
+ V_F(m)&=1+am+(b+d)m^2+O(m^3).
+ \end{split}
+\]
+The difference starts with $dm^2/2$. To prove that the order persists, we will compare $2$ densities which cross just once.
+
+\begin{thm}\label{variance}
+At every nonzero mean in the common principal interval we have
+\[
+ V_C(m)<V_F(m)
+\]
+unless $\rho$ is a point mass. For $\rho=\delta_a$ both functions are $1+am+bm^2$.
+\end{thm}
+\begin{proof}
+By reflection take $m>0$, so $t,w>0$. Put $L=1/w-bm$. The formulas of Section 4 give
+\[
+ h_C(m,x)=\int_0^t e^{xr+b(K(t)-K(t-r))}\,dr,\qquad
+ h_F(m,x)=\int_0^\infty e^{xr-Lr}\,dr.
+\]
+The last integral converges because $L>\max supp\,\rho$. Write $A(r)=\int e^{xr}\,d\rho(x)$. Integrating first in $x$ gives $2$ densities on the positive half-line,
+\[
+ f_C(r)=1_{[0,t]}(r)A(r)e^{b(K(t)-K(t-r))},\qquad
+ f_F(r)=A(r)e^{-Lr}.
+\]
+Each has mass $m$. Inserting a factor $x$ in the same calculation replaces $A$ by $A'$. Thus the difference we want is
+\[
+ V_F(m)-V_C(m)=\int_0^\infty \frac{A'(r)}{A(r)}(f_F(r)-f_C(r))\,dr.
+\]
+
+For $0\leq r\leq t$ the logarithm of $f_C/f_F$ is $l(r)=Lr+b(K(t)-K(t-r))$. We have
+\[
+ l(0)=0,\qquad l'(0)=\frac{1}{w}>0,\qquad l''(r)=-bK''(t-r).
+\]
+If $b\leq0$ this function increases. If $b>0$ it is concave, and can return to zero at most once. Beyond $t$ only $f_F$ remains. Thus $f_F-f_C$ changes sign once, from minus to plus, possibly at $t$ itself.
+
+If $\rho$ is nonconstant, $A'/A$ is strictly increasing, since its derivative is the variance of $\rho$ after exponential tilting. Subtract its value at the change of sign from $A'/A$ in the integral above. The integral is unchanged by equality of the masses, and the integrand is now positive on both sides of the change of sign. For a point mass $A'/A$ is constant, giving equality.
+\end{proof}
+
+The proof gives a little more. For $m>0$ we can replace $x$ in the last integral of the lemma by any increasing continuous function $f(x)$. Indeed the derivative of its tilted mean is the tilted covariance of $f(x)$ and $x$, which is $\geq0$. Thus $h_F(m,x)d\rho(x)/m$ stochastically dominates $h_C(m,x)d\rho(x)/m$.
+
+\subsection*{Exponential tilting of both laws}
+
+So far we have used different kernels to give the laws the same mean. Now multiply both laws by $e^{ty}$, with the same $t$, and normalize. Even for a Meixner pair the resulting means can differ. For instance, for a Gaussian and a semicircle of variance $1$, their exponential moment series start with
+\[
+ 1+\frac{t^2}{2}+3\frac{t^4}{24}+\ldots,\qquad
+ 1+\frac{t^2}{2}+2\frac{t^4}{24}+\ldots
+\]
+respectively. The loss of the crossing pairing favors the Gaussian. For the general pair the same calculation at the origin gives
+\[
+ K_\mu'(t)-K_\nu'(t)=\frac{1+b}{6}t^3+O(t^4),
+\]
+since their $4$th moments differ by $1+b$. We ask whether this local comparison persists as we move away from $0$.
+
+\begin{thm}
+Let $K_\eta(t)=\log M_\eta(t)$, with $M_\eta(t)=\int e^{tx}\,d\eta(x)$. For a linked pair with $b>-1$ we have
+\[
+ K_\nu'(t)<K_\mu'(t)\quad(t>0),\qquad
+ K_\nu'(t)>K_\mu'(t)\quad(t<0)
+\]
+in the interior of the domain of $K_\mu$. Thus $M_\nu(t)/M_\mu(t)$ decreases strictly as we move away from zero along either ray. For $b=-1$ the laws coincide.
+\end{thm}
+\begin{proof}
+At $b=-1$ both laws are the common increment. For $b>-1$ it suffices by reflection to treat $t>0$. Put $J=\rho\boxplus SC_{1+b}$, where $SC_v$ is the centered semicircle of variance $v$. By Proposition~\ref{freeformula} we have $G_J(u)=u-1/G_\nu(u)$. Write
+\[
+ g=M_J,\qquad f=M_\nu,\qquad A=M_\rho.
+\]
+For functions on the positive half-line use convolution $(h*k)(t)=\int_0^t h(r)k(t-r)\,dr$. The Laplace transform of $M_\eta$ is $G_\eta$ for a compactly supported law $\eta$ and large real argument. Thus $G_JG_\nu=uG_\nu-1$ gives $g*f=f'$.
+
+First let $b\geq0$. We want to compare $K_\nu'$ with the classical equation from Theorem~\ref{derivatives}. The transform equation in Section 4 gives
+\[
+ G_J(u)=G_\rho(u-(1+b)G_J(u))
+       =\int_0^\infty A(r)e^{-ur}e^{(1+b)rG_J(u)}\,dr.
+\]
+Expand the last exponential for large real $u$, multiply by $G_\nu$ and invert the Laplace transform. We obtain
+\[
+ f'(t)=\int_0^t A(r)\sum_{k\geq0}\frac{((1+b)r)^k}{k!}
+             (g^{*k}*f)(t-r)\,dr,
+\]
+with $g^{*0}$ the unit mass at zero. All terms are $\geq0$ and the series converges locally uniformly by boundedness of $f,g$ on compact intervals.
+
+Since $K_\nu'$ is increasing, induction from $g*f=f'$ gives
+\[
+ (g^{*k}*f)(v)\leq K_\nu'(v)^k f(v).
+\]
+Indeed at each convolution we can bound $K_\nu'(v-r)$ by $K_\nu'(v)$ and use $f'=K_\nu'f$. Summing the exponential series, dividing by $f(t)$ and using strict convexity in the form
+\[
+ rK_\nu'(t-r)<K_\nu(t)-K_\nu(t-r)\qquad(0<r\leq t)
+\]
+gives the comparison
+\[
+ K_\nu'(t)<\int_0^t A(r)\exp\left(b\int_{t-r}^t K_\nu'(u)\,du\right)dr.
+\]
+For $K_\mu'$ the same formula holds with equality by Theorem~\ref{derivatives}. The operator on the right is increasing. On any compact interval the mean value theorem therefore bounds the positive part of $K_\nu'-K_\mu'$ by a constant times its own integral from zero to $t$. Gronwall's inequality gives the order and substitution gives strict inequality.
+
+For $b=-1/N$ with $N>1$ we use the common increment $\sigma$. Set $v(u)=u-(1-1/N)G_J(u)$. The free power identity gives $G_\sigma(v(u))=G_\nu(u)$. For $h=(1-1/N)g$, the inverse Laplace transform of $1/(v(u)-x)$ is
+\[
+ r_t(x)=e^{tx}+\sum_{k\geq1}\int_0^t e^{yx}\frac{y^k}{k!}h^{*k}(t-y)\,dy
+\]
+by the same expansion. Integrating against $1,x$ gives respectively $f(t),f'(t)/N$, since $v(u)G_\nu(u)-1=(uG_\nu(u)-1)/N$.
+
+Thus $K_\nu'(t)/N$ is the ratio of the integrals of $xr_t(x)$ and $r_t(x)$ against $\sigma$. It is a weighted average of $K_\sigma'(y)$ for $0\leq y\leq t$, with positive mass below $t$. This is strictly less than $K_\sigma'(t)=K_\mu'(t)/N$.
+\end{proof}
+
+\section{Orthogonal polynomials}
+
+What happens to the orthogonal polynomials when we liberate a law? The Gaussian $\mu$ gives the Hermite polynomials and the semicircle $\mu^+=\mu^\oplus$ gives the Chebyshev polynomials of the second kind \cite{fp}. With variance $1$ and monic polynomials we have
+\[
+ \begin{array}{|c|c|c|c|c|}\hline
+ n&0&1&2&3\\ \hline
+ P_n(y)&1&y&y^2-1&y^3-3y\\ \hline
+ Q_n(y)&1&y&y^2-1&y^3-2y\\ \hline
+ \end{array}
+\]
+There is a simple way to pass from the first row to the second. Use an exponential generating function on the left and an ordinary one on the right. We have
+\[
+ \mathcal P(z,y)=\sum_{n\geq0}P_n(y)\frac{z^n}{n!}=e^{zy-z^2/2},
+ \qquad
+ \mathcal Q(z,y)=\sum_{n\geq0}Q_n(y)z^n=\frac{1}{1-zy+z^2}.
+\]
+Thus $zy-z^2$ occurs twice, as the logarithmic derivative multiplied by $z$ on the left, and as $1-1/\mathcal Q$ on the right. How far does the identity
+\[
+ \boxed{\quad z\partial_z\log\mathcal P=1-\frac{1}{\mathcal Q}\quad}
+\]
+extend? We will see that it holds for all matching Meixner pairs, and that among the pairs given by our drawings we can recognize them already in degree $3$.
+
+\subsection*{An orthogonality criterion}
+
+Write $z$ for the mean in Section 5. We can always expand the $2$ densities in powers of $z$,
+\[
+ E(z,y)=\sum_{n\geq 0} A_n(y)\frac{z^n}{n!},\qquad
+ Q(z,y)=\sum_{n\geq 0} B_n(y)z^n.
+\]
+We use $A_n,B_n$ for these coefficients, reserving $P_n,Q_n$ for the monic orthogonal polynomials. Since $t(z)=z+O(z^2)$ and $w(z)=z+O(z^2)$, the coefficients are monic. In the Gaussian and semicircular example above the $2$ densities are precisely $\mathcal P,\mathcal Q$.
+
+For arbitrary linked pairs we have, by differentiation on the left and subtraction of the constant term on the right,
+\[
+ V_C(z)\partial_z E=(y-z)E,\qquad V_F(z)D_0Q=(y-z)Q.
+\]
+Eliminating $y-z$ gives the correction to the formula in our example,
+\[
+ 1-\frac{1}{Q(z,y)}
+   =\frac{V_C(z)}{V_F(z)}\,z\partial_z\log E(z,y).
+\]
+We could remove the correction by a change of variable. Indeed the unique solution of $zr'/r=V_F/V_C$ with $r(0)=0$, $r'(0)=1$ is
+\[
+ r(z)=z\exp\int_0^z\left(\frac{V_F(u)}{V_C(u)}-1\right)\frac{du}{u}.
+\]
+Then $1-1/Q=r\partial_r\log E$. Such a change uses both laws and mixes the coefficients of different degrees. It preserves monicity, but can destroy orthogonality.
+
+For instance, replacing $z$ by $z+cz^2$ in $E$ adds $2cA_1$ to $A_2$. Even if the first $2$ polynomials were orthogonal, their new inner product would be $2c$.
+
+We therefore keep the mean as variable. For the separate criteria see Feinsilver \cite{fei} and Fakhfakh \cite{fak}. See also Bo\.zejko and Demni \cite{bd1,bd2}, Demni \cite{dem} and Anshelevich \cite{app}. We ask when both systems are orthogonal.
+
+\begin{prop}
+The $A_n$ are orthogonal precisely when $V_C$ is a polynomial of degree at most $2$. The same holds for $B_n,V_F$. Both systems are orthogonal precisely when $\rho=\delta_a$ for some $a$.
+\end{prop}
+\begin{proof}
+The second moment of a law is the square of its mean plus its variance. Thus
+\[
+ \int y^2 E(z,y)\,d\mu(y)=z^2+V_C(z),\qquad
+ \int y^2 Q(z,y)\,d\nu(y)=z^2+V_F(z).
+\]
+Orthogonality makes all the coefficients above degree $2$ vanish on the corresponding side. Conversely, put $V_i(z)=1+az+cz^2$. Comparing coefficients in the equation for that kernel gives the corresponding recurrence
+\[
+ \begin{split}
+ y A_n&=A_{n+1}+na A_n+n(1+(n-1)c)A_{n-1},\\
+ y B_n&=B_{n+1}+a B_n+(1+c1_{\{n\geq2\}})B_{n-1}
+ \end{split}
+\]
+for $n\geq1$. Each polynomial of positive degree integrates to $0$, since the density has integral $1$. Applying the recurrence fewer than $n$ times cannot bring the index $n$ down to $0$. This gives orthogonality to every polynomial of degree less than $n$. At finite support the subsequent polynomials vanish on the support.
+
+If both systems are orthogonal, we have a classical and a free Meixner law related by $\Lambda_{-b}$. By Theorem~\ref{matching} their parameters agree, so their variances as functions of the mean agree. Theorem~\ref{variance} gives $\rho=\delta_a$. Conversely, for $\rho=\delta_a$ both variances are $1+az+bz^2$.
+\end{proof}
+
+On the free side alone Lemma~\ref{tilts} gives $V_F(z)=1+zR_\rho(z)+bz^2$. Thus free orthogonality says that $R_\rho$ is affine, or equivalently that $\rho$ is a translated semicircle, possibly a point mass. We will meet a semicircle of strictly positive variance in Section 12, when summing phases and their conjugates.
+
+\subsection*{How to obtain the orthogonal polynomials}
+
+In general we have to subtract from $A_n$ its projections onto the preceding degrees, and likewise for $B_n$. Which inner products do we need? Recall that the functions $h_i(z,x)$ of Section 5 have mean $z$ under $\rho$. Put
+\[
+ H_i(z,v)=\int h_i(z,x)h_i(v,x)\,d\rho(x),\qquad i=C,F.
+\]
+Thus $H_i(z,v)-zv$ is a covariance. If $d$ is the variance of $\rho$, the first possible term of this difference is $z^2v^2$, with coefficient $d/4$ classically and $d$ freely, by the expansions in Section 5.
+
+There is also a pointwise comparison. For $z,v>0$ in the common interval and $\rho$ nonconstant we have
+\[
+ H_C(z,v)<\int h_F(z,x)h_C(v,x)\,d\rho(x)<H_F(z,v).
+\]
+Indeed each factor is strictly increasing in $x$ by its integral representation. Apply the comparison for increasing functions following Theorem~\ref{variance}, first at $z$ and then at $v$. The tilted covariances in that proof are strictly positive here.
+
+\begin{thm}
+The Gram matrices of the $A_n$ and $B_n$ have generating functions
+\[
+ \begin{split}
+ \int E(z,y)E(v,y)\,d\mu(y)&=(1-b H_C(z,v))^{-1/b},\\
+ \int Q(z,y)Q(v,y)\,d\nu(y)&=\frac{1-b H_F(z,v)}{1-(1+b)H_F(z,v)} .
+ \end{split}
+\]
+At $b=0$ the first expression means $\exp H_C$. Triangular orthogonalization gives the monic orthogonal polynomials of the $2$ laws up to their respective support sizes.
+\end{thm}
+\begin{proof}
+Write $t,u$ for the exponential parameters corresponding to $z,v$. The integral of the product of the $2$ exponential densities is
+\[
+ \frac{M(t+u)}{M(t)M(u)}.
+\]
+To evaluate it use $p=M^{-b}$ and write $v(t,x)$ for the auxiliary function in the proof of Theorem~\ref{derivatives}. We have
+\[
+ p(t+u)=p(t)p(u)-b\int v(t,x)v(u,x)\,d\rho(x).
+\]
+Indeed the differential system shows that $\partial_t-\partial_u$ annihilates the right side, and the values agree at $u=0$. Divide by $p(t)p(u)$ and use $h_C(z,x)=v(t,x)/p(t)$. Taking the power $-1/b$ gives the first formula, with $b=0$ following by continuity of the coefficients.
+
+For the free formula put $L_z=1/w(z)-bz$ and $U_z=L_z+(1+b)z$. Then $G_\rho(L_z)=z$ and $G_\nu(U_z)=w(z)$. Partial fractions give
+\[
+ H_F=\frac{z-v}{L_v-L_z},\qquad
+ \int Q(z,y)Q(v,y)\,d\nu(y)
+ =\frac{1/w(v)-1/w(z)}{U_v-U_z}.
+\]
+Dividing the last numerator and denominator by $L_v-L_z$ gives $1-bH_F$ and $1-(1+b)H_F$, respectively. Coincident arguments follow by continuity.
+
+The coefficient of $z^jv^k$ gives the inner product in degrees $j,k$, after multiplication by $j!k!$ on the classical side. We can now subtract the projections onto earlier monic polynomials in order of degree.
+\end{proof}
+
+More explicitly, let $G_C,G_F$ be these matrices of inner products in degrees $0,\ldots,n$ before termination. Factor $G_i=L_i D_i L_i^t$ with $L_i$ lower triangular with diagonal $1$ and $D_i$ diagonal. In column notation,
+\[
+ (P_j)_{j=0}^n=L_C^{-1}(A_j)_{j=0}^n,\qquad
+ (Q_j)_{j=0}^n=L_F^{-1}(B_j)_{j=0}^n.
+\]
+Thus the same $\rho$ gives a finite calculation in each degree. The entries of $D_i$ are the squared norms.
+
+For $\rho=\delta_a$ both $H_i$ reduce to $zv$. Only terms of the form $z^nv^n$ occur, so the Gram matrices are diagonal. The squared norms in degree $n\geq1$ are
+\[
+ n!\prod_{j=0}^{n-1}(1+jb),\qquad (1+b)^{n-1},
+\]
+respectively. For a sum of $N$ signs the first product vanishes at $n=N+1$. The second stays positive for all $n$ when $N>1$, even though we started with exactly the same summands.
+
+\subsection*{A test in degree $3$}
+
+We return to the question at the beginning of the section. We now use the orthogonal polynomials themselves, whether or not they occur as coefficients of our densities.
+
+\begin{thm}\label{cubic}
+For the monic orthogonal polynomials of a linked pair put
+\[
+ \mathcal P(z,y)=\sum_{n\geq0}P_n(y)\frac{z^n}{n!},\qquad
+ \mathcal Q(z,y)=\sum_{n\geq0}Q_n(y)z^n.
+\]
+The identity
+\[
+ 1-\frac{1}{\mathcal Q}=z\partial_z\log\mathcal P
+\]
+holds through degree $3$ if and only if $\rho$ is a point mass. In this case it holds to every order. At termination take the first monic polynomial of zero norm and, for Meixner laws, continue by the recurrences of Section 1.
+\end{thm}
+\begin{proof}
+For $\rho=\delta_a$ we have $\mathcal P=E$ and $\mathcal Q=Q$. Explicitly, with $V(z)=1+az+bz^2$ we have
+\[
+ \mathcal P(z,y)=\exp\int_0^z\frac{y-u}{V(u)}\,du,\qquad
+ \mathcal Q(z,y)=\frac{V(z)}{V(z)-z(y-z)}.
+\]
+Both sides of the proposed identity are $z(y-z)/V(z)$.
+
+Conversely, let $a,d$ be the mean and variance of $\rho$. The first $2$ degrees give no restriction since
+\[
+ P_1=Q_1=y,\qquad P_2=Q_2=y^2-ay-1.
+\]
+The $4$th moments from the drawings give
+\[
+ \|P_2\|_\mu^2=2(1+b)+d,\qquad
+ \|Q_2\|_\nu^2=1+b+d.
+\]
+If either norm vanishes then $d=0$ since $b\geq-1$. Otherwise the cubic coefficient in the identity gives $2Q_3=P_3+yP_2$, or equivalently
+\[
+ 2(yQ_2-Q_3)=yP_2-P_3.
+\]
+By the recurrences, the coefficients of $y$ in the basis $1,y,P_2$ are $2\|Q_2\|_\nu^2$ and $\|P_2\|_\mu^2$. Their difference is exactly $d$. Thus $d=0$, as claimed.
+\end{proof}
+
+\subsection*{A converse for arbitrary pairs}
+
+In the cubic test we used the fact that the $2$ laws had been obtained from the same drawings. Suppose now that we are given $2$ unrelated measures. Can we recognize the Meixner correspondence from their orthogonal polynomials alone?
+
+\begin{thm}\label{arbitrary}
+Let $\mu,\nu$ be centered probability measures of variance $1$, with infinite support and moments of all orders. For their respective monic orthogonal polynomials put
+\[
+ \mathcal P=\sum_{n\geq0}P_n(x)\frac{z^n}{n!},\qquad
+ \mathcal Q=\sum_{n\geq0}Q_n(x)z^n.
+\]
+Then the formal identity
+\[
+ z\partial_z\log\mathcal P=1-\frac{1}{\mathcal Q}
+\]
+holds if and only if $\mu=M(a,b)$ and $\nu=\mu^\oplus$ for some $a\in\mathbb R$, $b\geq0$.
+\end{thm}
+
+One direction follows by summing the Meixner recurrences. With $V=1+az+bz^2$ we obtain
+\[
+ V\partial_z\mathcal P=(x-z)\mathcal P,\qquad
+ (V-z(x-z))\mathcal Q=V.
+\]
+This proves the identity formally for arbitrary $a,b$. We call the polynomials given by these recurrences the formal Meixner polynomials, allowing parameters for which the recurrences need not come from probability measures.
+
+For the converse, clear the denominator. The identity becomes $\mathcal Q(\mathcal P-z\partial_z\mathcal P)=\mathcal P$, so
+\[
+ Q_n=\frac{P_n}{(n-1)!}
+ +\sum_{j=2}^{n-1}\frac{j-1}{j!}P_jQ_{n-j},\qquad n\geq1.
+\]
+Thus we can choose the $P_n$ and compute the $Q_n$ successively. The restriction comes from orthogonality. When we multiply $Q_{n-1}$ by $x$, only $Q_n,Q_{n-1},Q_{n-2}$ may occur. The vanishing of the unwanted terms will determine the first $6$ degrees. After that we need only a uniqueness argument.
+
+\begin{lem}\label{initial}
+Under the hypotheses and generating function identity of Theorem~\ref{arbitrary}, the polynomials $P_n,Q_n$ through degree $6$ agree with the corresponding formal Meixner polynomials for some $a,b$.
+\end{lem}
+\begin{proof}
+Write $\alpha_n,\beta_n$ for the Jacobi coefficients of $P_n$, with $\beta_1=1$. The first available coefficients tell us which Meixner parameters to try,
+\[
+ a=\alpha_1,\qquad g=\beta_2,\qquad b=\frac{g}{2}-1.
+\]
+Write $R_{ij}$ for the coefficient of $Q_j$ in $xQ_{i-1}-Q_i$. Thus $R_{ij}=0$ for $j\leq i-3$. For example, we have $Q_1=P_1=x$, $Q_2=P_2$ and
+\[
+ Q_3=\frac{P_3+xP_2}{2},\qquad
+ Q_4=\frac{P_4}{6}+\frac{xP_3}{3}+\frac{P_2^2}{2}.
+\]
+It follows from $P_2=x^2-ax-1$ and the recurrence for $P_3$ that
+\[
+ xQ_3-Q_4=\frac{(ax+1)P_2}{2}+\frac{\alpha_3P_3+\beta_3P_2}{6}.
+\]
+The coefficients of $Q_1$ in $xP_2$ and $P_3$ are $g/2$ and $-g/2$. Thus $12R_{41}=g(3a-\alpha_3)$, giving $\alpha_3=3a$ since $g>0$.
+
+For the remaining computations write
+\[
+ D=\alpha_2-2a,\qquad J=\beta_3-3g+3,\qquad L=\alpha_5-5a.
+\]
+These are the deviations of $3$ coefficients from their proposed values. As above, form $Q_i$ and subtract successive multiples of $Q_{i-1},\ldots,Q_0$ from $xQ_{i-1}-Q_i$. Setting each entry to zero before computing the next gives
+\[
+\begin{aligned}
+ 48R_{50}/g&=4a+6D-\alpha_4,\\
+ 48R_{51}/g&=12aD+6g-8-\beta_4,\\
+ 6R_{52}&=-D\beta_3.
+\end{aligned}
+\]
+Since $\beta_3>0$, we have $D=0$, so $\alpha_4=4a$ and $\beta_4=6g-8$.
+
+In degree $6$ the constant term gives $240R_{60}/g=5aL+10g+10J-15-\beta_5$. Substituting the resulting value of $\beta_5$ gives
+\[
+\begin{aligned}
+ 720R_{63}&=(-24a^2-51g-5J+66)L-120aJ,\\
+ -1440R_{61}/g&=(-24a^2-18g+5J+36)L-120aJ.
+\end{aligned}
+\]
+Subtracting gives $(3g+10\beta_3)L=0$, so $L=0$ and then $aJ=0$. Thus $18R_{62}=-J(\beta_3-3a^2)=-J\beta_3$, giving $J=0$. We have $\alpha_j=ja$ and $\beta_j=j(1+(j-1)b)$ for $1\leq j\leq5$. This determines the $P_n$ through degree $6$. The formula for $Q_n$ then gives exactly the free Meixner polynomials through the same degree.
+\end{proof}
+
+Why can we stop this computation at $6$? Suppose that the first $n$ degrees agree with the proposed ones. Changing the next polynomial in a monic orthogonal family can only add a linear combination of the preceding $2$ polynomials, by the recurrence. The generating function identity ties the changes in the $2$ families together. We have to show that the $2$ possible changes cannot agree unless both vanish.
+
+First let us compute the change of basis for the formal Meixner polynomials with parameters $a,b$. Write $P_m=\sum_{j=0}^m c_{mj}Q_j$. A combination of $P_n,P_{n-1}$ belongs to $span(Q_n,Q_{n-1})$ precisely when its coefficients on $Q_{n-2},\ldots,Q_0$ vanish. It suffices to find $2$ of these columns giving an invertible matrix. We first try the columns
+\[
+ \begin{array}{|c|c|c|}\hline
+ & Q_{n-2} & Q_{n-3}\\ \hline
+ P_n     &e_n& f_n\\ \hline
+ P_{n-1} &d_{n-1}& e_{n-1}\\ \hline
+ \end{array}
+ \qquad
+ d_m=c_{m,m-1},\quad e_m=c_{m,m-2},\quad f_m=c_{m,m-3}.
+\]
+Write $\Delta_n=e_ne_{n-1}-f_nd_{n-1}$ for their determinant.
+
+To compute the entries, multiply the expansion of $P_m$ by $x$ and use both recurrences. Starting at $c_{00}=1$ with missing entries and $\beta_0$ taken to be zero, we have
+\[
+ c_{m+1,j}=c_{m,j-1}+a(1_{\{j\geq1\}}-m)c_{mj}
+       +(1+b\,1_{\{j\geq1\}})c_{m,j+1}-\beta_m c_{m-1,j}.
+\]
+In particular $d_2=0$, $(d_3,e_3,f_3)=(-a,-1-b,0)$ and, for $m\geq3$,
+\[
+ \begin{aligned}
+ d_{m+1}-d_m&=-(m-1)a,\\
+ e_{m+1}-e_m&=1+b-(m-1)ad_m-\beta_m,\\
+ f_{m+1}-f_m&=(1+b)d_m-(m-1)ae_m-\beta_md_{m-1}.
+ \end{aligned}
+\]
+Summing in this order gives
+\[
+\begin{aligned}
+ d_m&=-\frac{a(m-1)(m-2)}{2},\\
+ e_m&=\frac{m-2}{24}\big[(m-3)(m-1)(3m-4)a^2
+       -8(m^2-m-3)b-12(m-1)\big],\\
+ f_m&=-\frac{a(m-3)(m-2)}{48}\big[(m-4)(m-2)(m-1)^2a^2\\
+    &\hspace{42mm}{}-8(m-1)(m^2-3m-3)b-12m^2+44m-8\big].
+\end{aligned}
+\]
+It remains to check when these $2$ columns suffice. The determinant is a quadratic in $a^2$. The smallest index we need is $n=6$, where
+\[
+ \Delta_6=85a^4-(91b+56)a^2+2(17b+6)(18b+5).
+\]
+Here we may need the column $Q_0$ as well. The same recurrence gives
+\[
+ c_{60}=-(b+1)(26a^2-26b-5),\qquad c_{50}=5a(b+1).
+\]
+The minor in columns $Q_4,Q_0$ is therefore $a(b+1)(19a^2-24b-20)$.
+
+For $n\geq7$ we can treat all the indices at once. In order to check the sign of a discriminant, we use variables which are positive or zero in the range we need. Put
+\[
+ r=n-7,\qquad X=(r+4)(r+5),\qquad t=1+(n-2)b=\frac{\beta_{n-1}}{n-1}.
+\]
+Substitution gives
+\[
+ \frac{576\Delta_n}{(n-3)(n-2)}
+ =Aa^4-\frac{8B}{n-2}a^2+\frac{16UV}{(n-2)^2},
+\]
+where the $4$ coefficients are given by
+\[
+\begin{aligned}
+ A&=X(X-2)(3X-2),\\
+ B&=(r^4+24r^3+218r^2+855r+1206)t\\
+  &\qquad{}+2r^4+51r^3+433r^2+1530r+1944,\\
+ U&=(2r^2+22r+54)t+r^2+8r+21,\\
+ V&=(2r^2+26r+78)t+r^2+7r+12.
+\end{aligned}
+\]
+The point of these computations is that a nonzero minor rules out a common polynomial in the $2$ spans. We obtain the following result.
+
+\begin{lem}\label{intersection}
+Let $P_j,Q_j$ be the $2$ formal Meixner systems with parameters $a,b$. If $n\geq6$ and $1+(n-2)b>0$, then
+\[
+ span(Q_n,Q_{n-1})\cap span(P_n,P_{n-1})=\{0\}.
+\]
+The positivity required here involves only the classical list up to index $n-1$.
+\end{lem}
+\begin{proof}
+Suppose first $n=6$, so $b>-1/4$. If the minor in columns $Q_4,Q_0$ vanishes, either $a=0$, giving $\Delta_6>0$, or
+\[
+ a^2=\frac{24b+20}{19},\qquad
+ \Delta_6=\frac{6}{361}(38066b^2+26805b+5730)>0.
+\]
+Thus at least one of the $2$ minors works.
+
+For $n\geq7$ we have $r\geq0$, $t>0$. We claim that the quadratic in $a^2$ has negative discriminant. We need $AUV>B^2$. Since $X\geq20$ we have $A\geq5X^3/2$. Comparing coefficients in $r,t$ gives
+\[
+ B\leq5X^2(1+t),\qquad U\geq\frac{8}{9}X(1+t),\qquad
+ V\geq\frac{3}{5}X(1+t).
+\]
+Hence $AUV\geq\frac{4}{3}X^5(1+t)^2>25X^4(1+t)^2\geq B^2$. Thus $\Delta_n>0$, proving the assertion.
+\end{proof}
+
+We can now finish the induction. It is important here that the preceding lemma only uses positivity up to the degree already reached.
+
+\begin{proof}[Proof of Theorem~\ref{arbitrary}]
+The Meixner recurrences give the identity as seen above. Conversely, Lemma~\ref{initial} starts the induction. Suppose the polynomials agree with the corresponding formal Meixner polynomials $P_j^0,Q_j^0$ through degree $n\geq6$. In the coefficient formula for $Q_{n+1}$ all terms involving $P_jQ_{n+1-j}$ with $2\leq j\leq n$ cancel on subtraction. Thus
+\[
+ Q_{n+1}-Q_{n+1}^0=\frac{P_{n+1}-P_{n+1}^0}{n!}.
+\]
+By the recurrences, the left side belongs to $span(Q_n,Q_{n-1})$ and the right side to $span(P_n,P_{n-1})$. Since $\beta_{n-1}=(n-1)(1+(n-2)b)>0$, Lemma~\ref{intersection} makes their intersection zero. This proves agreement through degree $n+1$.
+
+Finally $\beta_n=n(1+(n-1)b)>0$ for every $n$ forces $b\geq0$. Both Jacobi lists satisfy Carleman's condition $\sum_n\beta_n^{-1/2}=\infty$, so they determine the measures.
+\end{proof}
+
+\section{From formal powers to probability measures}
+
+To compute $\mu^\oplus$ for the centered exponential we used an intermediate sequence of variance $-1$. Can we work directly with probability measures, even without moments?
+
+When moments exist, $k_n(\mu)=\kappa_n(\mu^+)=c_n$ are the Boolean cumulants of a third law $\theta$, defined using interval partitions. With $J_\theta=1/G_\theta$ we have formally
+\[
+ z-J_\theta(z)=\sum_{n\geq1}c_n z^{1-n}.
+\]
+The left side makes sense for any $\theta$. Boolean convolution adds these functions, so $J_{\theta^{\uplus s}}(z)=(1-s)z+sJ_\theta(z)$ for $s>0$. For $s=1/N$ put
+\[
+ \lambda=\theta^{\uplus 1/N},\qquad C_s(\theta)=\lambda^{*N},\qquad D_s(\theta)=\lambda^{\boxplus N}.
+\]
+Every increment occurs by taking $\theta=\lambda^{\uplus N}$. At $s=0$ the weak limits parametrize both infinitely divisible classes bijectively, with $D_0(\theta)=C_0(\theta)^+$ by Theorem 6.3 of Bercovici and Pata \cite{bp}.
+
+\subsection*{The free side}
+
+Here a known semigroup does the work. For centered $\theta$ of variance $1$ write $J_\theta=z-G_\rho$, with $\rho$ the unique law obtained by stripping off the first Jacobi level. Write $SC_t$ for the centered semicircle law of variance $t$, with $SC_0=\delta_0$.
+
+\begin{prop}\label{freeformula}
+For $s=1/N$ or $s=0$ we have $D_s(\theta)=\mathbb B_{1-s}(\theta)$. This formula extends the free construction to all $s\leq 1$, and in the centered variance $1$ case we have
+\[
+ J_{D_s(\theta)}(z)=z-G_{\rho\boxplus SC_{1-s}}(z)
+\]
+for every $z$ in the upper half-plane. The output is freely infinitely divisible for $s\leq 0$.
+\end{prop}
+
+\begin{proof}
+Belinschi and Nica \cite{bn} define
+\[
+ \mathbb B_t(\theta)=(\theta^{\boxplus(1+t)})^{\uplus 1/(1+t)},\qquad t\geq 0.
+\]
+Their commutation formula gives $\mathbb B_{1-s}(\theta)=(\theta^{\uplus s})^{\boxplus 1/s}$ for $0<s\leq 1$. Their free Brownian motion formula gives the identity for $J$. Finally $\mathbb B_1$ is the Boolean-to-free Bercovici-Pata map, and $\mathbb B_{1-s}=\mathbb B_1\circ\mathbb B_{-s}$ for $s\leq 0$.
+\end{proof}
+
+For the centered $2$-point law $\theta_a$ given by $x^2=ax+1$, stripping gives $\delta_a$. By Anshelevich \cite{evol}, $\mathbb B_t$ changes its free Meixner parameters from $(a,-1)$ to $(a,t-1)$. Together with the classical calculation below this gives
+\[
+ C_{-b}(\theta_a)=\mu,\qquad D_{-b}(\theta_a)=\mu^\oplus
+\]
+for $\mu=M(a,b)$ and $b\in\mathcal B$. With $\mu$ fixed, do we get probability laws for all $s$ between $-b$ and $0$?
+
+\begin{prop}
+If $b\geq 0$, the sequence $\Lambda_s M(a,b)$ is positive for every $-b\leq s\leq 1$. For $-b\leq s\leq 0$ it is realized by a freely infinitely divisible law.
+\end{prop}
+\begin{proof}
+The stripped coefficients on the classical side of Theorem~\ref{matching}, at $u=s$, are
+\[
+ a,2a,3a,\ldots,\qquad 2(s+b),3(s+2b),4(s+3b),\ldots .
+\]
+The squares in the second list are all $\geq 0$, so these lists give a law $\rho_s$ by the Jacobi recurrence. Put $J_{\theta_s}=z-G_{\rho_s}$. Formally $\theta_s^{\uplus s}=M(a,b)^{*s}$. Hence $\mathbb B_{1-s}(\theta_s)$ has the required moments. Indeed the commutation formula holds coefficientwise by polynomial continuation from $0<s\leq 1$, first for a fixed input, then by substitution. At $s=0$ use the stripped classical cumulants. Proposition~\ref{freeformula} gives the last assertion.
+\end{proof}
+
+\subsection*{The classical side}
+
+To compute the Fourier transform of $C_s(\theta)$ we start with
+\[
+ H(\lambda)=\left(\int\frac{d\theta(x)}{\lambda-ix}\right)^{-1}-\lambda ,
+ \qquad \lambda>0.
+\]
+Boolean powers scale $H$. Thus for $s>0$ the function $p_s=F_{\theta^{\uplus s}}$ satisfies
+\[
+ \int_0^\infty e^{-\lambda t}p_s(t)\,dt=\frac{1}{\lambda+sH(\lambda)}.
+\]
+We keep this equation for $s<0$. The key observation will be that $p_s$ can grow, while all its inverse powers are characteristic functions.
+
+To include $s=0$ as well, write $p_s=1+s w_s$ and let
+\[
+ S=(-\infty,0]\ \cup\ \{1/N:N=1,2,\ldots\}.
+\]
+For $s\in S$ we seek a continuous function $w_s$ of at most exponential growth, with $w_s(-t)=\overline{w_s(t)}$, given for all sufficiently large real $\lambda$ by
+\[
+ \int_0^\infty e^{-\lambda t}w_s(t)\,dt
+ =\frac{-H(\lambda)}{\lambda(\lambda+sH(\lambda))}.
+\]
+This is just the difference quotient of the preceding formula. Our candidate for the classical law is given by
+\[
+ F_{C_s(\theta)}(t)=
+ \begin{cases}
+ p_s(t)^N & s=1/N,\\
+ \exp(w_0(t)) & s=0,\\
+ \exp(s^{-1}\log p_s(t)) & s<0,
+ \end{cases}
+\]
+with the continuous logarithm vanishing at the origin. We first prove positivity for bounded inputs, then remove the bound.
+
+\begin{lem}\label{kernel}
+For compactly supported $\theta$ and $s\ne 0$ the function $p_s$ exists. For $s<0$ it satisfies $|p_s|\geq 1$, and the kernel
+\[
+ L(t,u)=p_s(t)\overline{p_s(u)}-p_s(t-u)
+\]
+is positive semidefinite on $\mathbb R$. In particular $p_s^{-\alpha}$ is a characteristic function for every $\alpha>0$.
+\end{lem}
+
+\begin{proof}
+Separate the constants in $L^2(\theta)=\mathbb C\Omega\oplus\Omega^\perp$, with $\Omega=1$. Write multiplication by $x$ as $X$, and modify its first row and column as follows, with $\epsilon$ the sign of $s$,
+\[
+ X=\begin{pmatrix}m&e^*\\e&T\end{pmatrix},\qquad
+ A=\begin{pmatrix}ism&-\epsilon\sqrt{|s|}\,e^*\\
+          \sqrt{|s|}\,e&iT\end{pmatrix}.
+\]
+The sign ensures that $U(t)=\exp(tA)$ preserves the form
+\[
+ [(x,v),(y,w)]=x\bar y+\epsilon\langle v,w\rangle .
+\]
+Indeed $[A\xi,\eta]+[\xi,A\eta]=0$. Write $U(t)\Omega=(p(t),v(t))$. The Schur complements for $\lambda-iX$ and $\lambda-A$ give
+\[
+ H(\lambda)=-im+e^*(\lambda-iT)^{-1}e,\qquad
+ [(\lambda-A)^{-1}\Omega,\Omega]=\frac{1}{\lambda+sH(\lambda)}.
+\]
+Thus $p=p_s$ by Laplace transformation. Taking the product of $U(t)\Omega$ and $U(u)\Omega$ gives
+\[
+ p(t-u)=p(t)\overline{p(u)}+\epsilon\langle v(t),v(u)\rangle .
+\]
+For $s<0$ the desired kernel is therefore a Gram matrix, with $|p(t)|^2=1+\|v(t)\|^2$. Set $y(t)=v(t)/p(t)$. We have $\|y(t)\|<1$ and
+\[
+ p(t-u)^{-\alpha}
+ =p(t)^{-\alpha}\overline{p(u)^{-\alpha}}
+ (1-\langle y(t),y(u)\rangle)^{-\alpha}.
+\]
+The branches agree by continuity on $\mathbb R^2$ and equality at the origin. The binomial series has positive coefficients, so the Schur product theorem and Bochner's theorem give the result. Compare the hyperbolic kernels of Monod \cite{mon}.
+\end{proof}
+
+For centered inputs of variance $1$ we can see the Meixner laws directly. Indeed $H$ is the Laplace transform of $F_\rho$. Multiplying the equation for the transform of $p_s$ by its denominator gives the Volterra equation
+\[
+ p_s'(t)=-s\int_0^tF_\rho(t-u)p_s(u)\,du,\qquad p_s(0)=1.
+\]
+For $\rho=\delta_a$ differentiation gives $p_s''=ia p_s'-s p_s$. At $s=-b\ne 0$ this is the equation of Section 1 on the imaginary axis. The Meixner laws have exponential moments near zero, so the germs determine the laws. At $s=0$ we have $w_0''(t)=-e^{iat}$, giving the Gaussian and Poisson types directly.
+
+For instance, take $a=0$. Starting from the same symmetric sign $\theta_0$, we obtain
+\[
+ F_{C_s(\theta_0)}(t)=
+ \begin{cases}
+  \cos(t/\sqrt N)^N&s=1/N,\\
+  \exp(-t^2/2)&s=0,\\
+  \cosh(\sqrt{-s}\,t)^{1/s}&s<0 .
+ \end{cases}
+\]
+The logarithms near the origin converge to $-t^2/2$ from both sides. For a general input the role of the cosine or hyperbolic cosine is played by the single coefficient $p_s$.
+
+\subsection*{Removing the moment assumptions}
+
+One might now truncate the input and pass to the limit. The problem is that $\|A\|$ can tend to infinity. We need a bound on $w_s$ which survives both this truncation and the division by $s$ near zero.
+
+\begin{lem}\label{bounds}
+For compactly supported inputs belonging to a tight family and $0<|s|\leq S_0<\infty$, the functions $w_s$ are locally equicontinuous, with a common exponential bound.
+\end{lem}
+
+\begin{proof}
+Put $d_\lambda=\sup_\theta |H(\lambda)|/\lambda$. Tightness gives $d_\lambda\to 0$ by integrating $\lambda/(\lambda-ix)$. Replace $\Omega$ temporarily by a vector $\xi$ on which we can control $A$. For large $\lambda$ the Schur complement gives
+\[
+ \xi=\lambda(\lambda-A)^{-1}\Omega=(q,w),\qquad
+ q=\frac{\lambda}{\lambda+sH(\lambda)},\qquad
+ w=q\sqrt{|s|}\,(\lambda-iT)^{-1}e.
+\]
+In particular $|q-1|\leq 2|s|d_\lambda$ and $\|w\|\leq 2\sqrt{|s|d_\lambda}$, since $\|(\lambda-iT)^{-1}e\|^2=Re\,H(\lambda)/\lambda$.
+
+Write $D(t)=|w_s(t)|$ and $E(t)=[U(t)(\xi-\Omega),\Omega]/s$. By invariance, using $p(t)=1+s w_s(t)$, we have
+\[
+ \|v(-t)\|\leq \sqrt{2|s|D(t)}+|s|D(t).
+\]
+Pairing $\xi-\Omega$ with $U(-t)\Omega$ gives, for $S_0d_\lambda\leq 1/256$,
+\[
+ |E(t)|\leq 2d_\lambda+(2S_0d_\lambda+2\sqrt{S_0d_\lambda})D(t)
+                  +2\sqrt{2d_\lambda D(t)}
+ \leq 10d_\lambda+D(t)/2 .
+\]
+Now $A\xi=\lambda(\xi-\Omega)$. Integrating the derivative of $[U(t)\xi,\Omega]$ and subtracting the error gives
+\[
+ w_s(t)=(q-1)/s-E(t)+\lambda\int_0^t E(r)\,dr .
+\]
+Absorbing $D(t)/2$ and applying Gronwall's inequality gives $D(t)\leq C d_\lambda e^{C\lambda|t|}$ for an absolute constant $C$. Fixing one large $\lambda$ gives the common bound. Taking $\lambda$ large first and then $t$ small gives uniform convergence to zero at the origin. Finally the group identity gives
+\[
+ |w_s(t+h)-w_s(t)|\leq |p(t)|D(h)+
+       \frac{\|v(h)\|\|v(-t)\|}{|s|}.
+\]
+The bound on each factor in the numerator contains $\sqrt{|s|}$, giving equicontinuity on compact intervals.
+\end{proof}
+
+The Cauchy law illustrates why we need to allow exponential growth. With location $a$ and scale $c>0$ it has $J_\theta(z)=z-a+ic$ on the upper half-plane and $H(\lambda)=c-ia$. Direct inversion gives
+\[
+ p_s(t)=\exp(s(iat-c|t|)),\qquad w_0(t)=iat-c|t|.
+\]
+Thus $C_s(\theta)=\theta$ for every parameter, even though $p_s$ grows exponentially for $s<0$. In particular $\theta^+=\theta$. The free law is unchanged for every $s$, as the constant function $a-ic$ is both $z-J_\theta(z)$ and $J_\theta^{\langle-1\rangle}(z)-z$.
+
+We can now pass to the limit for arbitrary laws. In terms of the parameter $b=-s$, the $2$ approaches to Bercovici-Pata are
+\[
+ \begin{array}{|c|c|c|}\hline
+ &b&\text{classical calculation}\\ \hline
+ \text{finite sums}&-1/N\to0&p_{1/N}^N\\ \hline
+ \text{infinitely divisible laws}&b\downarrow0&p_{-b}^{-1/b}\\ \hline
+ \end{array}
+\]
+The bounds on the difference quotients are what allow us to vary the input at the same time.
+
+\begin{thm}\label{weak}
+The classical and free laws $C_s(\theta),D_s(\theta)$ depend continuously on $(s,\theta)$ in the weak topology, for $s\in S$ and arbitrary probability measures $\theta$. For fixed $s\leq 0$ the maps are injective in $\theta$ and take values in the respective infinitely divisible classes. At $s=0$ they give the full Bercovici-Pata bijection $C_0(\theta)\to C_0(\theta)^+=D_0(\theta)$.
+\end{thm}
+
+\begin{proof}
+Approximate $\theta$ weakly by compactly supported laws and $s$ by nonzero parameters in $S$. Lemma~\ref{bounds} gives a locally uniform subsequential limit of the difference quotients. The common exponential bound allows passage to the limit in the Laplace transform for all sufficiently large $\lambda$. Indeed the resolvent identity for each approximant, initially valid above its operator norm, extends to this common real interval by analyticity, since $|sH(\lambda)|<\lambda/2$ there.
+
+Uniqueness of Laplace transforms identifies all subsequential limits. Thus $w_s$ exists and depends continuously on both inputs in the locally uniform topology, by the same argument or diagonal approximation.
+
+For $s<0$ the kernel inequality passes to the limit, as do the continuous logarithms on compact intervals. Thus $C_s$ is classically infinitely divisible by Lemma~\ref{kernel}. As $s\to 0$ we have locally uniformly
+\[
+ (1+s w_s)^{1/s}\to\exp(w_0).
+\]
+At $s=1/N$ the left side is an ordinary integer power. The continuity theorem for characteristic functions proves the assertion, including the identification at zero by the Boolean limit theorem recalled above. The free assertion follows from Belinschi and Nica \cite{bn}, by joint weak continuity of the free and Boolean powers in their indicated ranges.
+
+For $s<0$ the logarithm of the output characteristic function recovers $p_s$ and hence $H$ by Laplace transformation. At zero it recovers $w_0$. The transform $H$ determines $\theta$. Injectivity on the free side is part of the semigroup theorem of Belinschi and Nica \cite{bn}.
+\end{proof}
+
+\subsection*{A formula without moments}
+
+What have we gained by using $\theta$? On the classical and free sides it plays $3$ different roles,
+\[
+ \begin{array}{|c|l|}\hline
+ s=1/N&\theta\text{ is the Boolean sum of the }N\text{ increments}\\ \hline
+ s=0&\theta\text{ parametrizes the }2\text{ infinitely divisible laws}\\ \hline
+ s<0&\theta\text{ determines the growing function }p_s\\ \hline
+ \end{array}
+\]
+We can now eliminate $\theta$ and go directly from the characteristic function of $\mu$ to the free transform of $\nu$, as in Section 4. We use the Voiculescu transform $\phi_\nu(z)=J_\nu^{\langle-1\rangle}(z)-z$, with the inverse taken near infinity in a cone. In the notation of Section 1 this is $R_\nu(1/z)$.
+
+\begin{prop}
+Let $\mu=C_{-b}(\theta)$ and $\nu=D_{-b}(\theta)$. For $b\ne 0$ put
+\[
+ \mathcal G(u)=-i\int_0^\infty e^{itu}F_\mu(-t)^{-b}\,dt
+\]
+for sufficiently large $Im\,u$. At $b=-1/N$ use the characteristic function of the chosen increment as the root. Then near infinity in a cone
+\[
+ \mathcal G(z-b\phi_\nu(z))=1/z .
+\]
+For $b=0$ we have $\nu=\mu^+$ and the formula becomes
+\[
+ \phi_{\mu^+}(z)=-iz^2\int_0^\infty e^{itz}\log F_\mu(-t)\,dt .
+\]
+Continuous logarithms in these formulas are normalized to vanish at the origin.
+\end{prop}
+\begin{proof}
+Put $A(u)=u-J_\theta(u)$. The defining Laplace transform, conjugated on the imaginary axis and continued analytically, gives $\mathcal G(u)=1/(u+bA(u))$. For $b=0$ the corresponding transform of $w_0(-t)$ with factor $-i$ is $A(u)/u^2$.
+
+On the free side put $y=z+\phi_\nu(z)$ and $v=J_{\theta^{\boxplus(2+b)}}(y)$. The Boolean power in $\mathbb B_{1+b}$ gives $v=z-(1+b)\phi_\nu(z)$. The free power gives
+\[
+ y=(2+b)J_\theta^{\langle-1\rangle}(v)-(1+b)v .
+\]
+Consequently $J_\theta^{\langle-1\rangle}(v)=z-b\phi_\nu(z)$, or $A(z-b\phi_\nu(z))=\phi_\nu(z)$. Substitution proves both formulas.
+\end{proof}
+
+\section{The choice of parameter}
+
+Suppose we are given just the law of a sum of $6$ independent signs. We can group the signs in pairs and see a sum of $3$ independent variables. We can equally well see a sum of $2$, or a single variable. Which sum should we make free?
+
+This distinction is visible even at order $4$. Divide the sum by $\sqrt6$ and group the signs into $k$ equal packets. The classical $4$th cumulant is $-1/3$. By Proposition~\ref{connected} the $4$th moment of the sum of the $k$ free packets is
+\[
+ 2-\frac{1}{3}+\frac{1}{k}.
+\]
+We have the following possibilities,
+\[
+ \begin{array}{|c|c|c|c|c|}\hline
+ k&1&2&3&6\\ \hline
+ \text{signs per packet}&6&3&2&1\\ \hline
+ \text{4th moment}&8/3&13/6&2&11/6\\ \hline
+ \end{array}
+\]
+so the very same law can lead to $4$ different answers. In the first column we have changed nothing. In the last column we have made all $6$ signs free.
+
+For the torus we want the $6$ individual signs. Thus we should take the largest possible number of equal summands, or equivalently the smallest possible $s=1/N$. For an infinitely divisible law we reach $s=0$, and Section 7 tells us how to go further. We ask how far this can be done.
+
+We measure how far we have gone by $1-s$. This starts at $0$ for one summand, reaches $1$ in the limit, and goes beyond $1$ for negative $s$.
+
+The free model for this question is the divisibility indicator of Belinschi and Nica \cite{bn}. Arizmendi and Hasebe \cite{ah} proved that its upper bound in terms of the first Jacobi coefficients is attained precisely by the free Meixner laws. Here is our classical version.
+
+\begin{defn}
+For a probability measure $\mu$ on the line put
+\[
+ I(\mu)=\sup\{1-s:s\in S,\ \mu=C_s(\theta)\text{ for some probability measure }\theta\}.
+\]
+Thus $I(\mu)\geq 0$, since $C_1$ is the identity.
+\end{defn}
+
+At $s=1/N$ we ask whether $\mu$ has an ordinary $N$th convolution root. At $s=0$ we ask whether $\mu$ is infinitely divisible. For $s<0$ we can test the characteristic function of $\mu$ directly, without knowing $\theta$.
+
+\begin{prop}\label{criterion}
+Let $\mu$ be classically infinitely divisible with Fourier transform $F_\mu$, and let $c>0$. Put $p=\exp(-c\log F_\mu)$ using the continuous logarithm vanishing at zero. Then $\mu$ belongs to the range of $C_{-c}$ exactly when
+\[
+ L(t,u)=p(t)\overline{p(u)}-p(t-u)
+\]
+is a positive semidefinite kernel on $\mathbb R$.
+\end{prop}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{kernel} and approximation. Conversely, we must recover a probability measure $\theta$ from $p$. As $|p|\geq 1$, Cauchy-Schwarz for $L$ gives
+\[
+ |p(t+u)|\leq |p(t)p(u)|+\sqrt{(|p(t)|^2-1)(|p(u)|^2-1)}
+ \leq 2|p(t)p(u)|.
+\]
+Thus $p$ grows at most exponentially. Write $P(z)$ for its Laplace transform on a right half-plane. For sufficiently large real $x,y$ the double Laplace transform of $L$ is
+\[
+ P(x)\overline{P(y)}-\frac{P(x)+\overline{P(y)}}{x+y}.
+\]
+The $2$ terms in the fraction come from the triangles $t\geq u$ and $t\leq u$ in the positive quadrant. This kernel is positive semidefinite by integration. Since $xP(x)\to 1$, division by $cP(x)\overline{P(y)}$ gives positivity of
+\[
+ \frac{H(x)+\overline{H(y)}}{x+y},\qquad H(x)=\frac{x-1/P(x)}{c}.
+\]
+This is the Pick interpolation condition on the right half-plane. Hence $H$ extends analytically to $Re\,z>0$ with $Re\,H\geq 0$. Indeed one can interpolate on increasing finite subsets of a countable dense subset of the ray, then take a normal family limit after a Cayley transform. Agreement at one point rules out an infinite limit, and continuity gives agreement on the ray.
+
+Now $g(z)=1/(z+H(z))$ has positive real part and $xg(x)\to 1$. The half-plane Herglotz representation gives
+\[
+ g(z)=\int\frac{d\theta(u)}{z-iu}
+\]
+for a probability measure $\theta$. In fact $x\,Re\,g(x)\to1$ gives total mass $1$ by monotone convergence and $g(x)\to0$ removes the imaginary constant. Thus $P(x)=1/(x-cH(x))$ is exactly the transform of Section 7. Laplace uniqueness gives $\mu=C_{-c}(\theta)$.
+\end{proof}
+
+After division by $p(t)\overline{p(u)}$ we obtain the normalized Pick kernel $Z$ of Agler and McCarthy \cite{ag} for $F_\mu(t-u)^c$. If the test holds at $c$, it holds for $0<d<c$. Indeed $|Z(t,u)|<1$ by Cauchy-Schwarz, and the new normalized kernel is $1-(1-Z)^{d/c}$ entrywise. Its power series has positive coefficients, as in Monod \cite{mon}. The test is also closed under limits with $c>0$.
+
+\subsection*{What the first $4$ moments tell us}
+
+For a linked pair arising from a compactly supported $\rho$, the degree $2$ computation of Section 6 reads
+\[
+ \frac{m_4(\mu)-m_3(\mu)^2-1}{2}-(1+b)
+     =\frac{1}{2}Var(\rho).
+\]
+Thus the $4$th moment gives an upper bound on $1+b=1-s$. The difference is exactly the coefficient of degree $2$ in $V_F-V_C$. Equality means that $\rho$ is a point mass. Let us prove the bound and identify the equality case knowing only the $4$th moment of the classical law, with no moment assumption on the unknown input $\theta$.
+
+\begin{thm}
+For every centered law $\mu$ of variance $1$ with finite $4$th moment, the supremum defining $I$ is attained and
+\[
+ I(\mu)\ \leq\ \frac{m_4-m_3^2-1}{2}
+            \ =\ 1+\frac{k_4-k_3^2}{2}.
+\]
+Equality holds precisely for the classical Meixner laws. In particular $I(M(a,b))=1+b$.
+\end{thm}
+
+\begin{proof}
+First suppose $\mu=\nu^{*N}$. The root has finite $4$th moment, by restricting the other summands to a bounded set of positive probability. It is centered with variance $1/N$. For $Y$ of law $\nu$ the inequality
+\[
+ 0\leq E((Y^2-k_3Y-1/N)^2)
+       =\frac{k_4-k_3^2}{N}+\frac{2}{N^2}
+\]
+gives the bound for $1-1/N$. Equality forces a $2$-point root, hence a law of binomial type.
+
+At $s=0$ we can let $N\to\infty$ and obtain $k_4\geq k_3^2$. The classical canonical probability measure has first $2$ moments $k_3,k_4$. Equality forces it to be a point mass, giving $M(k_3,0)$ by the L\'evy-Khintchine formula.
+
+At $s=-c<0$ we replace the square above by the kernel of Proposition~\ref{criterion}. We have
+\[
+ p'(0)=0,\qquad p''(0)=c,\qquad p'''(0)=ic k_3,\qquad p^{(4)}(0)=3c^2-ck_4.
+\]
+Taking finite differences in each variable and passing to the limit gives
+\[
+ \left(\partial_t^j\partial_u^l L(0,0)\right)_{j,l=1,2}
+ =c\begin{pmatrix}1&-ik_3\\ ik_3&k_4-2c\end{pmatrix}\geq 0 .
+\]
+The determinant gives the bound for $1+c$. At equality the second row is $ik_3$ times the first. Adjoin to this matrix the row and column of an arbitrary point $u$. By Cauchy-Schwarz the same relation holds in that column. Expanding at $t=0$ gives
+\[
+ p''(x)=ik_3 p'(x)+c p(x),\qquad x=-u.
+\]
+We recognize the equation and initial conditions for the $2$-point input $\theta_{k_3}$ of Section 7. Thus $\mu=M(k_3,c)$.
+
+For attainment, unbounded orders of classical roots imply infinite divisibility by the triangular array theorem. Otherwise the largest available order exists. On the negative side use the closed kernel test and the finite bound just proved. Finally every $M(a,b)$ realizes $s=-b$ and attains equality by its $3$rd and $4$th cumulants.
+\end{proof}
+
+\subsection*{Choosing the smallest parameter}
+
+We can now send a single law to a single law. For a nonconstant compactly supported law, or a nonconstant infinitely divisible law with finite $4$th moment, put
+\[
+ s_*=1-I(\mu),\qquad \mathcal L(\mu)=D_{s_*}(\theta)
+ \quad\text{where}\quad C_{s_*}(\theta)=\mu .
+\]
+Centering and rescaling do not affect the choice of $s_*$. Indeed affine changes preserve the classical root orders and infinite divisibility. In the kernel test translations only multiply rows and columns by conjugate phases, and dilations rescale the variables. For $s_*\leq 0$ uniqueness follows from Theorem~\ref{weak}. For compact support each classical root is compactly supported and unique by its characteristic function near zero and analytic continuation. We fix point masses by convention.
+
+Which liberation does this choice favor? Let $\mu$ be the law of $X=(Y-r)/\sqrt r$ where $Y$ has gamma law of shape $r$ and scale $1$. Then
+\[
+ K(t)=-\sqrt r\,t-r\log(1-t/\sqrt r),\qquad
+ a=2/\sqrt r,\qquad b=1/r.
+\]
+At $s_*=-b$ we have $M(t)^{-b}=e^{t/\sqrt r}(1-t/\sqrt r)$, and $R=R_{\mu^\oplus}$ solves $R=w(1+R/\sqrt r)^2$. At $s=0$ we have $\kappa_{n+2}(\mu^+)=(n+1)!r^{-n/2}$. Thus the series of $R_{\mu^\oplus}$ converges near zero, while that of $R_{\mu^+}$ has radius zero.
+
+\begin{cor}
+For every classical Meixner law $\mu$ we have $\mathcal L(\mu)=\mu^\oplus$. For every infinitely divisible law $\mu$ with finite exponential moments of every real order we have $\mathcal L(\mu)=\mu^+$.
+\end{cor}
+
+\begin{proof}
+Only the second assertion needs proof. For a nonconstant law of this kind the characteristic function $F_\mu$ is entire and zero-free. Indeed every convolution root has all exponential moments, so a zero would have multiplicity divisible by every integer. If $s=-c<0$ were possible, $p=F_\mu^{-c}$ would therefore be entire. The kernel
+\[
+ p(z)\overline{p(w)}-p(z-\bar w)
+\]
+would be positive semidefinite on $\mathbb C$. To see this, its Taylor coefficient matrices at zero are positive semidefinite by real finite differences, and the rectangular partial sums converge everywhere.
+
+Evaluate at $iy,-iy$ for $y$ real. Cauchy-Schwarz bounds $|p(iy)p(-iy)-1|$ by $p(iy)p(-iy)$, since the $2$ diagonal entries are bounded above by $p(\pm iy)^2$. Thus, writing $M$ for the moment generating function, we get
+\[
+ (M(y)M(-y))^c\leq 2 .
+\]
+But $M(y)M(-y)=E(e^{y(X-X')})$ for independent copies, which is unbounded for a nonconstant law. Consequently $s_*=0$.
+\end{proof}
+
+In particular this convention recovers the standard Gaussian, Poisson and bounded-jump compound Poisson examples. For the centered exponential we have chosen the Meixner answer. No rule on ordinary laws can agree with both correspondences everywhere.
+
+We should also ask whether the rule $\mathcal L$ is one-to-one. The $2$ tori give a small counterexample. Let $\epsilon$ be the law of a sign and let $A$ be the law of $2\cos t$ with $t$ uniform on $[0,2\pi]$. We have
+\[
+ \mathcal L(\epsilon*\epsilon)=\epsilon\boxplus\epsilon=A=\mathcal L(A).
+\]
+Indeed $\epsilon*\epsilon$ is binomial. The sum of $2$ free signs is the adjacency operator of the line, with Fourier multiplier $2\cos t$. Finally the characteristic function $J_0(2t)$ of $A$ has a simple zero, excluding any root of order greater than $1$, as we detail in Section 12. Thus $s_*(A)=1$.
+
+The $2$ classical laws are quite different. One has $3$ atoms and the other has a density. Their common image shows what can be lost when we forget whether the summands were signs or phases. For a fixed value of $s$ this ambiguity disappears on the compactly supported laws in the corresponding range.
+
+\section{Open blocks and \texorpdfstring{$q$}{q}-interpolation}
+
+The $N$th root of a law may be difficult to find. Suppose instead that we are given the summand. In this case we can check the link rule of Section 3 by counting the choices available at each step. This will also prove the link formulas used in Section 4.
+
+Here is the count for the signs. If $h$ indices are already in use, a new pair must avoid all $h$ of them classically. Freely it need only avoid the last one. After division by $N$ the $2$ factors are
+\[
+ 1-\frac{h}{N},\qquad 1-\frac{1}{N} 1_{\{h>0\}} .
+\]
+These are the opening factors of Section 3. To pass to arbitrary summands we replace a pair by an interval in the successive occurrences of its index.
+
+For instance, consider the pairs $(1,6),(2,5),(3,4)$. If the first index is $i$ and the second is $j\ne i$, the $3$rd index must avoid both $i$ and $j$ classically. Freely it can be $i$. Thus the numbers of allowed choices for the $3$ pairs are
+\[
+ N(N-1)(N-2),\qquad N(N-1)^2.
+\]
+This is the difference between distinct indices and adjacent distinct indices which we will meet again for the orthogonal polynomials in Section 12.
+
+\subsection*{Counting the choices of an index}
+ For a centered $\theta$ write $c_n$ for its Boolean cumulants, defined by the moment formula over interval partitions. Equivalently $z-J_\theta(z)=\sum_{n\geq 1} c_n z^{1-n}$ as a formal series. We omit singletons in the sums below since $c_1=0$.
+
+\begin{prop}\label{opening}
+Suppose $\theta$ is centered and has moments of every order, and $s=1/N$. For a block $V$ of $\pi$, let $h_V$ count the blocks $W$ such that $\min W<\min V<\max W$. We have
+\[
+ \begin{split}
+ m_n(C_s(\theta))&=\sum_{\pi\in P(n)}
+             \prod_{V\in\pi} (1-s h_V)c_{|V|},\\
+ m_n(D_s(\theta))&=\sum_{\pi\in NC(n)}
+             \prod_{V\in\pi} (1-s\,1_{\{h_V>0\}})c_{|V|}
+ \end{split}
+\]
+where singletons have zero weight. In particular $\Lambda_s C_s(\theta)=D_s(\theta)$ at the level of moments.
+\end{prop}
+
+\begin{proof}
+Color the positions by the $N$ independent summands. Within each color expand the moment over interval partitions of its ordered positions. $2$ blocks can have the same color exactly when their spanning intervals are disjoint. At the start of $V$ the $h_V$ open blocks have distinct colors. There are $N-h_V$ choices, and the Boolean cumulant of the increment is $c_{|V|}/N$. If a coloring is impossible the first obstruction contributes a zero factor. Compare the interval graphs in Arizmendi, Hasebe, Lehner and Vargas \cite{ahlv}.
+
+For the free formula, the relation between Boolean and free cumulants is
+\[
+ c_n=\sum_{\substack{\pi\in NC(n)\\1\sim_\pi n}}\kappa_\pi.
+\]
+It follows by cutting a noncrossing partition into consecutive irreducible components. Inverting gives the same sum with $\kappa_\pi$ replaced by $(-1)^{|\pi|-1}c_\pi$. Indeed an irreducible noncrossing partition has a tree of nested blocks, and summing over choices of edges to cut gives $(1-1)^{|\pi|-1}$ in the composition. Apply the inverse to the increment and multiply by $N$. The free cumulant of the sum is therefore the irreducible sum with weight $(-s)^{|\pi|-1} c_\pi$. In the free moment expansion, each link of a block to its parent can now be cut or retained. This gives $1-s$ for each inner block, as in the convolution power formula of Anshelevich and Mashburn \cite{mash}.
+
+\end{proof}
+
+The $2$ counts depend polynomially on $s=1/N$. For instance, for $\theta$ centered of variance $1$, in degree $4$ we obtain
+\[
+ c_4+3-2s,\qquad c_4+2-s.
+\]
+We can therefore try the same expressions for the other parameters of Section 7.
+
+\begin{prop}\label{continuation}
+The formulas of Proposition~\ref{opening} hold for every $s\in S$ and every centered input $\theta$ with all moments. In particular the drawings of Section 3 define positive moment sequences for every $b\in\mathcal B$.
+\end{prop}
+
+\begin{proof}
+For compactly supported input the classical coefficients are polynomial in $s$. Indeed $p_s$ has the Taylor coefficients of the formal Boolean power by the resolvent calculation. Each coefficient of $\log p_s$ is divisible by $s$. Exponentiation after division gives the asserted polynomial continuation, also at zero by taking the derivative in $s$ at zero in the matrix series, whose top entry contains only integer powers of $s$. The free coefficients are polynomial by the definition of $\mathbb B_{1-s}$, since the free power introduces a factor $2-s$ in every Boolean cumulant. Thus the identities hold everywhere on $S$. For general input truncate and center. Convergence of all input moments gives uniform bounds on every even output moment by the formulas already proved. Weak continuity and uniform integrability finish the proof.
+\end{proof}
+
+\subsection*{Giving a weight to crossings}
+
+We can now ask whether we have to remove all the crossings at once. Give each crossing a weight $q$, with $q=1$ for the classical calculation and $q=0$ for the free one. For $s=0$ we pass from $\mu=C_0(\theta)$ to $\mu^+$ by keeping just the noncrossing partitions. For $\theta=\theta_a$ and $s=-b$ we pass from $\mu=M(a,b)$ to $\mu^\oplus$. Anshelevich \cite{q} interpolates using restricted crossings. For $\theta_a$ we have $c_{n+2}=a^n$. At height $h$ we can continue or close any of the $h$ open blocks classically, and only the last one freely. These choices and the $2$ opening weights give the Jacobi lists of Section 1.
+
+There is also a direct $q$-interpolation on these lists. With $[n]_q=1+q+\ldots+q^{n-1}$ and $[0]_q=0$, the recurrence of Bryc and Weso{\l}owski \cite{bw} at time $1$ reads
+\[
+ \alpha_n=a[n]_q,\qquad \beta_n=[n]_q(1+b[n-1]_q).
+\]
+This works for $b\geq0$. For $b=-1/N$, $N\geq2$, we have $[n]_q<N$ for $0\leq q\leq1-1/N$. Above this threshold and below $1$ the list eventually becomes negative unless $[m]_q=N$ for some $m$, in which case it terminates. Near $1$ we have $[N]_q<N<[N+1]_q$.
+
+We can combine these $2$ $q$-deformations. Draw the arcs between consecutive legs of each block, and let $rc(\pi)$ count crossings of arcs. For $s\leq 0$ put $f_q(h)=[h]_q$. For $s=1/N$ we choose $f_q(h)=[\min(h,N)]_q$. The cutoff preserves the endpoint laws and keeps $1-sf_q(h)\geq 0$.
+
+For example, for $N=2$ the new opening weights are
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ h&0&1&h\geq2\\ \hline
+ 1-f_q(h)/2&1&1/2&(1-q)/2\\ \hline
+ \end{array}
+\]
+At $q=1$ we cannot open a $3$rd pair. At $q=0$ every opening above the ground level has the same weight $1/2$. In degree $4$ the pairings contribute $1,1/2,q/2$, in the order used in Section 2.
+
+\begin{prop}
+For a centered compactly supported input $\theta$ of variance $1$, $s\in S$ and $0\leq q\leq 1$, the numbers
+\[
+ m_n(q)=\sum_{\pi\in P(n)}q^{rc(\pi)}
+       \prod_{V\in\pi}(1-s f_q(h_V))c_{|V|}
+\]
+are moments of a probability measure. At $q=1,0$ we obtain $C_s(\theta),D_s(\theta)$ respectively. For $\theta=\theta_a$ and $s=-b\leq 0$ we obtain the above $q$-Meixner recurrence.
+\end{prop}
+\begin{proof}
+The endpoints follow from Proposition~\ref{continuation}. At $q=1$ and $s=1/N$ opening at height $N$ gives zero. For $q<1$ use the $q$-Fock space of Anshelevich \cite{q} over $L^2(\rho)$, with $\rho$ the stripped law of $\theta$. Multiply the inner product in degree $n$ by
+\[
+ \prod_{h=0}^{n-1}(1-s f_q(h)).
+\]
+Discard zero norm degrees. Take left creation by $1$, its new adjoint, and the gauge operator of multiplication by $x$. Their sum is symmetric on finite tensors. The adjoint in degree $h+1$ is the usual annihilation multiplied by $1-s f_q(h)$, while the gauge is unchanged.
+
+Read a vacuum moment in order of application. Creation opens a block. Annihilation closes it, and the gauge continues it by multiplying its vector by $x$ and moving it to the front. Choosing leg $j$ in either operation contributes $q^{j-1}$, counting the arcs crossed, since the $j-1$ more recent open legs must all be used again. The scalar left by a block of size $k$ is $\int x^{k-2}\,d\rho=c_k$. Each level is crossed equally often upwards and downwards, giving the stated weights. Positivity follows by taking vacuum norms. In dimension $1$ the sum of the leg weights at height $n$ is $[n]_q$, giving the recurrence.
+\end{proof}
+
+\subsection*{Crossings and commutation}
+
+Before returning to geometry, let us see what we are interpolating. Take the normalized sum of $2$ signs. We can either give the crossings weight $q$ as above, or decide once and for all, with probability $q$, to make the signs commute, leaving them free otherwise. Do we get the same law?
+
+For the first calculation, $\rho=\delta_0$ and $N=2$. All diagonal coefficients are zero. The first $3$ lower coefficients in the recurrence are
+\[
+ \beta_1=1,\qquad \beta_2=\frac{1+q}{2},\qquad
+ \beta_3=(1+q+q^2)\frac{1-q}{2}=\frac{1-q^3}{2}.
+\]
+Applying the recurrence to $x^2$ and $x^3$ gives
+\[
+ x^2=P_2+1,\qquad x^3=P_3+(1+\beta_2)P_1.
+\]
+Taking squared norms we obtain $m_4=1+\beta_2$ and $m_6=(1+\beta_2)^2+\beta_2\beta_3$. The second calculation simply averages the answers at $q=0,1$. We get
+\[
+ \begin{array}{|c|c|c|}\hline
+ &\text{weight on crossings}&\text{choice of commutation}\\ \hline
+ m_4&(3+q)/2&(3+q)/2\\ \hline
+ m_6&((3+q)^2+(1+q)(1-q^3))/4&(5+3q)/2\\ \hline
+ \end{array}
+\]
+The agreement at order $4$ is easy to understand. There is just one crossing to decide about. In degree $6$ we can check the second answer directly. There are $20$ return walks of length $6$ on the line and $32$ on the square, the Cayley graphs of the free and classical pairs of signs. Thus averaging these counts and normalizing gives
+\[
+ \frac{(1-q)20+32q}{2^3}=\frac{5+3q}{2}.
+\]
+We draw both graphs at the end of Section 12. At order $6$ the difference between the columns is
+\[
+ \frac{q(1-q)(1+q)^2}{4},
+\]
+strictly positive for $0<q<1$. A commutation relation, once imposed, can be used as often as needed. This is one reason to keep the indices on the arcs when we turn to quantum groups. In Section 11 we will allow a separate commutation relation for each pair of indices.
+
+\section{Recovering the category from the tori}
+
+Can we go back from the torus to the easy quantum group? The first example is discouraging. The orthogonal group $O_N$ and the group $H_N$ of signed permutations have the same diagonal torus. Indeed the diagonal orthogonal matrices are already signed permutations.
+
+There is one piece of information that we have not used, namely the choice of the basis. Given a unitary $F$, consider the subgroup $T_F(G_N)$ obtained by imposing
+\[
+ FuF^*=diag(g_1,\ldots,g_N).
+\]
+In the original coordinates we therefore have
+\[
+ u_{ij}=\sum_k\bar F_{ki}g_k F_{kj}.
+\]
+This is the standard torus in the basis $F$ \cite[Definition 1.1]{toral}. We call it \emph{marked} because we keep both the basis $F$ and the ordered list $g_1,\ldots,g_N$. Our aim is to find one basis in each dimension that works for all easy families.
+
+\subsection*{Fourier matrices}
+
+We use the cyclic Fourier blocks of \cite[Proposition 4.1]{toral}, passing from $S_N^+$ to an arbitrary easy family. Split the $N$ coordinates into cells $c$ of sizes $d_c$ and put
+\[
+ F=\bigoplus_c F_{d_c},\qquad
+ F_d=\frac{1}{\sqrt d}(w_d^{ab})_{a,b=0}^{d-1},\qquad w_d=e^{2\pi i/d}.
+\]
+A coordinate now has $2$ indices, the cell $c$ and the Fourier mode $m=0,\ldots,d_c-1$. On a minus leg the matrix is $\bar F$. Thus the mode $m$ contributes $m$ or $-m$ according to the sign of the leg. We call this residue the charge.
+
+\begin{prop}\label{charge}
+A word $g_{c_1m_1}^{\epsilon_1}\ldots g_{c_km_k}^{\epsilon_k}$ is equal to $1$ on $T_F(G_N)$ if and only if there is a partition $\sigma\in D(\epsilon)$ such that on each block $V$ we have
+\[
+ c_j=c\quad(j\in V),\qquad
+ \sum_{j\in V}\epsilon_j m_j=0\pmod {d_c}
+\]
+for some cell $c$ depending on $V$. In the sum we use $\epsilon_j=\pm1$.
+\end{prop}
+\begin{proof}
+Compute the coefficient of $\xi_\sigma$ in the new basis. The common index of a block must belong to each of the prescribed cells, so they must be the same. In this case the factor coming from the block is
+\[
+ d_c^{-|V|/2}\sum_{a=0}^{d_c-1}w_{d_c}^{a\sum_{j\in V}\epsilon_jm_j}
+ =
+ \begin{cases}
+ d_c^{1-|V|/2}&\text{if the charge is zero},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+We multiply these factors over the blocks. The calculation for a partition with upper legs is the same, with the upper charges reversed. Thus all the matrix entries are $\geq0$. The stacking argument of Theorem~\ref{support} applies, since the changes of basis cancel on the middle row.
+\end{proof}
+
+Let us try this on $O_N,H_N$ with $N\geq3$. In a cell of size $3$ take $4$ plus signs and the modes
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ 1&1&1&0\\ \hline
+ \end{array}
+\]
+The total charge is zero, so the block of size $4$ gives a relation for $H_N$. No pairing works, since the mode $0$ has no partner. Thus the same relation fails for $O_N$.
+
+In fact if we are allowed to choose $F$ for each partition $\pi$, we are done. Give each block $V$ a separate cell of size $|V|$, and put charge $1$ modulo $|V|$ at every visit. The charge of $V$ is zero and that of every proper part of positive size is nonzero. Hence the only possible partition in the proposition is $\pi$ itself. This tests membership in $D$ in dimension equal to the number of legs.
+
+\subsection*{Marking at most $4$ legs}
+
+Can we work with a fixed basis, even for partitions having very large blocks? We will use
+\[
+ \boxed{\quad F=F_3\oplus F_2\oplus I_{N-5}.\quad}
+\]
+The point is that we can ask several questions about the same block. For instance, to tell whether $2$ visits can be kept together, we can mark them with opposite charges and leave all other visits unmarked.
+
+Assign different cells to different blocks of $\pi$, changing the assignment from one test to the next. A test passes if there is a refinement $\sigma\leq\pi$ in $D(\epsilon)$ such that the charges add to zero on every block of $\sigma$. We allow a different refinement for each test. The complete list is
+\[
+ \begin{array}{|c|c|l|}\hline
+ \text{marked visits}&\text{charges}&\text{requirement on the refinement}\\ \hline
+ \text{none}&0&\text{any refinement in }D(\epsilon)\\ \hline
+ a,a&1,-1&\text{keep the $2$ visits together}\\ \hline
+ a,a,a&1,1,1&\text{keep the $3$ visits together}\\ \hline
+ a,b,a,b&1,1,-1,-1&\text{keep the crossing}\\ \hline
+ \end{array}
+\]
+Here $a,b$ denote distinct blocks. We use either Fourier cell for a pair, the cell of size $3$ for a triple, and both cells for a crossing. Unmarked visits have charge zero. We try every choice of the indicated visits, taking the Fourier mode to be the charge times the sign, modulo the cell size.
+
+For instance, take $4$ plus signs and use the cells of sizes $3,2$ for $a,b$ respectively. The last test reads
+\[
+ \begin{array}{|c|c|c|c|c|}\hline
+ \text{block}&a&b&a&b\\ \hline
+ \text{mode}&1&1&2&1\\ \hline
+ \end{array}
+\]
+Neither pair can split, since each visit on its own has nonzero charge. Thus the crossing is forced, even if the unmarked test could use $4$ singletons.
+
+Why do these few tests suffice? The answer depends on whether we have a block of size at least $3$.
+
+\begin{lem}
+If $\pi$ has a block of size at least $3$ and passes all $4$ tests, then $\pi\in D(\epsilon)$.
+\end{lem}
+\begin{proof}
+The triple test gives a partition in $D$ with a block of size at least $3$. Thus the entries of $u$ are partial isometries by Theorem 1.3 of \cite{finalpush}. This is the only use of the triple test.
+
+We recall the fixed vector criterion of Theorem 4.5 of \cite{finalpush}. Work in any dimension and put
+\[
+ p_{ij}=u_{ij}u_{ij}^*,\qquad v_i=\sum_j u_{ij}.
+\]
+Choose row indices $i_r$ constant on the blocks of $\pi$, allowing coincidences between blocks. Form the successive products $w_0=1$, $w_r=v_{i_1}^{\epsilon_1}\ldots v_{i_r}^{\epsilon_r}$, and the projections
+\[
+ R_r(j)=w_{b(r)}p_{i_rj}w_{b(r)}^*,\qquad
+ b(r)=\begin{cases}r-1&\epsilon_r=+,\\r&\epsilon_r=-.\end{cases}
+\]
+For $\xi_\pi$ to be fixed, the criterion asks for the following conditions for every such choice of rows. The final product must be $1$. The projections $R_r(j)$ must agree at the visits to a given block, for each $j$. For crossing blocks the corresponding projections must commute, for arbitrary columns.
+
+Now the same row indices work for every refinement, with exactly the same products and projections. The unmarked test gives the final product condition. Marking $2$ visits gives the equality of their projections. Marking a crossing gives the commutation condition. Thus $\xi_\pi$ is fixed in every dimension. In sufficiently large dimension all partition tensors are linearly independent, so $\pi\in D(\epsilon)$.
+\end{proof}
+
+For pairs and singletons we can see directly how to put the relations back together. The equation for a pair will give a cancellation, and the equation for a crossing will allow us to perform that cancellation.
+
+\begin{lem}
+If $\pi$ consists of pairs and singletons and passes the applicable tests, then $\pi\in D(\epsilon)$.
+\end{lem}
+\begin{proof}
+If the unmarked test gives $\pi$ itself, we are done. Otherwise it gives a partition with a singleton. Rotate this singleton to the upper row. The resulting map is of the form $\zeta\eta^*$ up to a scalar, with $\eta=N^{-1/2}\sum_i e_i$. Taking the adjoint times the map gives a multiple of the projection onto $\mathbb C\eta$. Thus $u\eta=\eta z$ for a unitary $z$, using conjugation if necessary.
+
+Applying this projection to one end of a pair splits it into singletons up to a nonzero factor. We can therefore keep just the pairs prescribed by each test. We obtain fixed vectors for the row of singletons, for each pair alone, and for each crossing alone, with all remaining legs singletons.
+
+To remove the contribution of the singletons put
+\[
+ h_r=\sum_{s<r}\epsilon_s,\qquad
+ A_r=z^{h_r}u^{\epsilon_r}z^{-h_r-\epsilon_r}.
+\]
+Each $A_r$ is unitary and fixes $\eta$. The row of singletons gives $z^{\sum_r\epsilon_r}=1$. Thus the inserted powers of $z$ cancel in every ordered product of entries, without commuting $z$ past any entry.
+
+For a pair $i<j$ the fixed vector equation now reads $A_i A_j^t=1$, so $A_j^t=A_i^*$. For a crossing $i<k<j<l$ we obtain
+\[
+ A_i^{(1)} A_k^{(2)} (A_i^{(1)})^*(A_k^{(2)})^*=1,
+\]
+where the superscripts indicate the $2$ matrix legs over the same coefficient algebra. Hence these $2$ unitaries commute.
+
+For the whole row use one matrix leg per pair. Summing the common input index of each pair amounts to matrix multiplication on its leg, with $A_i$ at the opening and $A_i^*$ at the closing. At the first closing, all intervening openings cross the pair being closed. We can commute the adjoint past them and cancel. Repetition gives the identity, proving invariance in every dimension. Linear independence in large dimension gives the result.
+\end{proof}
+
+We can now recover the category. Notice that the dimension bound involves the number of blocks, even when the number of legs is much larger.
+
+\begin{thm}
+Let $G_N$ be the easy family given by $D$ and put $F=F_3\oplus F_2\oplus I_{N-5}$. For a signed partition $\pi$ with $n\geq1$ blocks and $N\geq\max(5,n+3)$ we have
+\[
+ \boxed{\quad \pi\in D(\epsilon)
+ \quad\Longleftrightarrow\quad
+ \xi_\pi\in Fix_{T_F(G_N)}(u^\epsilon).\quad}
+\]
+Here the torus acts in the original coordinates. The sequence of marked tori determines the entire category and detects inclusions of easy families.
+\end{thm}
+\begin{proof}
+The forward implication follows by restriction. Conversely there are $N-3$ cells, enough to give a separate cell to each block in any of our tests. The prescribed Fourier coefficient of $\xi_\pi$ is nonzero because each block has total charge zero. Since $\xi_\pi$ is fixed, the corresponding word reads $1$.
+
+By Proposition~\ref{charge} there is a partition in $D(\epsilon)$ giving this relation. Every block lies in a single cell, so this partition is a refinement of $\pi$ passing the test. The $2$ lemmas now apply. Finally an inclusion of marked tori gives the reverse inclusion of the fixed spaces, and hence the reverse inclusion of the categories.
+\end{proof}
+
+For comparable categories we can even count a difference in moments. Write $\chi$ for the sum of the marked generators and $\chi^\epsilon$ for the indicated product of $\chi$ and $\chi^*$. Suppose $D\subset D'$ and choose $\pi\in D'(\epsilon)-D(\epsilon)$ with $n$ blocks. In the same range of dimensions we have
+\[
+ h_{T_F(G_N(D'))}(\chi^\epsilon)-h_{T_F(G_N(D))}(\chi^\epsilon)
+ \ \geq\ (N-5)_{\max(n-2,0)},
+\]
+where $(x)_k=x(x-1)\ldots(x-k+1)$ and $(x)_0=1$.
+
+Indeed the moments count nested sets of words. At least one test fails for $D$ and succeeds for $D'$. When $n\geq2$ we can put $2$ blocks in the Fourier cells, using zero charges for any extra block placed there. The other $n-2$ blocks can be assigned injectively to the $N-5$ singleton cells, giving the indicated number of distinct words. When $n=1$ the failed test already gives one word.
+
+Can we simplify $F$ further? With only one cell of size $>1$, the groups $S_N$ and $S_N^+$ give the same relations. Indeed total charge zero in that cell suffices, using one block for its legs and singletons elsewhere. With only cells of sizes $1,2$, the groups $S_N$ and $B_N$, the classical bistochastic group, give the same relations. In each binary cell the legs of nonzero charge can be paired, leaving only singletons. This explains the choice of $F_3$ and $F_2$.
+
+\subsection*{A Cauchy transform test}
+
+Can we read these word tests from a transform? The ordinary character moments count all the words at once. To read a particular word we replace its scalar coefficients by matrices.
+
+Use the same $F$ and write $T=T_F(G_N)$. Put $\delta(0)=0$ and $\delta(m)=1$ for $m\ne0$. For any complex square matrices $Z_{cm}$ of the same size take
+\[
+ A_Z(t)=\sum_{c,m}t^{\delta(m)}
+       (Z_{cm}\otimes g_{cm}+Z_{cm}^*\otimes g_{cm}^*),\qquad
+ G_Z(z,t)=(id\otimes h_T)(z-A_Z(t))^{-1}.
+\]
+Here $t$ is real and the Cauchy transform is taken near infinity. A word with $r$ visits to nonzero modes carries precisely the factor $t^r$.
+
+\begin{cor}
+The Taylor coefficients of $G_Z(z,t)$ through order $4$ in $t$, for all matrix arguments and all $N\geq5$, determine the easy family. Order $3$ does not suffice.
+\end{cor}
+\begin{proof}
+Given a word of length $k$, use matrices of size $k+1$, initially zero. At step $j$ add $E_{j,j+1}$ to the matrix of the prescribed generator for a plus sign, and $E_{j+1,j}$ for a minus sign. Thus the successive entries just above the diagonal of $A_Z(t)$ spell out the given word, including its signs and powers of $t$.
+
+The coefficient of $z^{-k-1}$ in the resolvent is $A_Z(t)^k$. To go from $1$ to $k+1$ in $k$ steps we must use each successive edge in the forward direction. Hence the $(1,k+1)$ entry after Haar integration is the required moment times $t^r$. All our tests have $r\leq4$.
+
+Conversely, a word trivial for $S_N$ with at most $3$ visits to nonzero modes must have all such visits in a single cell, since a cell cannot contain exactly one nonzero charge. One block on these visits, if any, and singletons elsewhere give a planar witness for $S_N^+$. The converse follows by inclusion. Thus the coefficients through order $3$ agree for these $2$ different families.
+\end{proof}
+
+The order bound concerns $t$ alone. We use all orders in $1/z$, since a defining relation may have arbitrarily many legs. The conclusion recovers an easy family across dimensions. Whether the tori generate an individual quantum group at a fixed $N$ is a separate question.
+
+\subsection*{Cancellations and the Cayley graph}
+
+We can ask a second question in the opposite direction. Suppose that we know the toral moments in the original coordinates and want to compute their symmetries. Is fixing each sum the same as fixing every term in its expansion by links? In Section 3 we saw a cancellation for the word $+ + - -$. We explain how to decide when such cancellations change the answer.
+
+For a phase the powers of the generator form a line. Removing the identity leaves $2$ components, the positive and negative powers. For a root of unity of order at least $3$ they form a cycle, which stays connected after removing one vertex. This distinction gives the general criterion.
+
+Let $\Gamma$ have a finite symmetric generating set $A$ excluding the identity, with $\Gamma\ne\{1\}$. Write $g_i(a)$ for $a$ in copy $i$ of $\Gamma^{*N}$. We keep the colors $a\in A$ separate, using unitary matrices $u^a$ of size $N\geq 2$ with $u^{a^{-1}}=\overline{u^a}$. For $w=a_1\ldots a_k$ put
+\[
+ U_w=u^{a_1}\otimes\ldots\otimes u^{a_k},\qquad
+ M_w=\sum_{g_{i_1}(a_1)\ldots g_{i_k}(a_k)=1} e_{i_1}\otimes\ldots\otimes e_{i_k}.
+\]
+As before, $M_w$ is the signed sum over planar drawings, using first returns to $1$ in $\Gamma$ for the solid blocks. Indeed the reduced word argument uses only multiplication in the last factor. We compare fixing $M_w$ under $U_w$ for all $w$ with fixing each term separately.
+
+Let $X$ be the Cayley graph with edges $x\to xa$ and let $c(a)$ be the component of $a$ in $X-\{1\}$. A path from $b$ back to $a^{-1}$ avoiding $1$ completes $a^{-1}\to 1\to b$ to a closed walk. We will use such paths to find the relations between the matrices $u^a$ and $u^b$ in the stabilizer of the sums.
+
+Write $\xi_k=\sum_i e_i^{\otimes k}$ and denote by $P_{ab}$ the projection onto the span of $e_i\otimes e_i$ in the word $ab$.
+
+\begin{lem}
+If $c(a^{-1})=c(b)$ then $P_{ab}$ intertwines for the stabilizer of the sums.
+\end{lem}
+\begin{proof}
+If $b=a^{-1}$ the moment for $abab$ is
+\[
+ \xi_{12|34}+\xi_{14|23}-\xi_4.
+\]
+Both pairings are fixed, so rotating $\xi_4$ gives the projection. Otherwise join $b$ to $a^{-1}$ by a simple path avoiding $1$. Start at $a^{-1}$, go through $1$ to $b$ and follow the path back. This gives a simple cycle beginning with labels $a,b$.
+
+On any simple cycle of length $k\geq 3$ the moment is $\xi_k$. Indeed for nonconstant indices the maximal constant runs give a reduced product of nontrivial syllables, since no proper interval returns. Bending the last $k-2$ legs gives an intertwiner $e_i\otimes e_j\to\delta_{ij}e_i^{\otimes(k-2)}$. Its adjoint times itself gives $P_{ab}$.
+\end{proof}
+
+For example, take the generating set $\{a,a^{-1},b,b^{-1}\}$ in $\mathbb Z^2$. The square with labels $a,b,a^{-1},b^{-1}$ supplies a mixed block of size $4$. In the free group on these $2$ generators there is no such square. In fact deleting the identity from its tree separates all $4$ neighbors, so only pairs of inverse colors are covered by the lemma.
+
+For example, the following are the graphs of $\mathbb Z_4$ and $\mathbb Z$, with the identity indicated in magenta,
+\[
+ \begin{tikzpicture}[x=1.2cm,y=.75cm,baseline=0pt]
+ \draw[blue!70!black,thick] (-1,0) to (0,1) to (1,0) to (0,-1) to cycle;
+ \draw[blue!70!black,thick] (2.35,0) to (7.65,0);
+ \foreach \x/\lab in {-1/{a^{-1}},1/a,3/{a^{-2}},4/{a^{-1}},6/a,7/{a^2}}
+  \fill (\x,0) circle(1.7pt) node[below=2pt] {$\lab$};
+ \fill (0,-1) circle(1.7pt) node[below=1.5pt] {$a^2$};
+ \fill[magenta] (0,1) circle(2.2pt) node[above=1pt] {$1$};
+ \fill[magenta] (5,0) circle(2.2pt) node[above=1pt] {$1$};
+ \node at (2.02,.04) {$\ldots$};
+ \node at (7.98,.04) {$\ldots$};
+ \end{tikzpicture}
+\]
+so the projection $P_{aa}$ is supplied by the lemma on the left. On the right it is precisely the missing projection.
+
+The projections in the lemma account for all relations between the different colors. We use a magic unitary, a matrix of projections with all row and column sums equal to one, for each component.
+
+\begin{thm}
+The stabilizer of the sums has one magic unitary $p^c$ per component and $N$ unitary representations $v_i$ of $\Gamma$. The only further relations and the fundamental matrices are
+\[
+ v_i(a)p^{c(a^{-1})}_{ij}v_i(a)^*=p^{c(a)}_{ij},\qquad
+ u^a_{ij}=p^{c(a)}_{ij}v_i(a).
+\]
+Fixing the terms separately identifies all the $p^c$, giving $\widehat\Gamma\wr_* S_N^+$. The $2$ stabilizers coincide if and only if $X-\{1\}$ is connected.
+\end{thm}
+\begin{proof}
+The projection relation of the lemma says $u^a_{ij}u^b_{hl}=0$ when exactly one of $i=h$, $j=l$ holds. Taking inverse colors in both orders shows that the entries are partial isometries, since
+\[
+ u^a_{ij}=\sum_l u^a_{ij}(u^a_{il})^*u^a_{il}
+         =u^a_{ij}(u^a_{ij})^*u^a_{ij}.
+\]
+Their range and source projections form magic unitaries by unitarity in both colors. When $c(a)=c(b)$, the relation for $P_{a^{-1}b}$ makes the ranges in a row orthogonal across different columns of the $2$ matrices. Summing the projections in that row shows equality in matching columns. Thus the range is $p^{c(a)}_{ij}$ and the source is $p^{c(a^{-1})}_{ij}$. The row sums $v_i(a)=\sum_j u^a_{ij}$ are unitaries satisfying the stated formulas.
+
+Along a simple cycle consecutive sources and ranges match, since the complementary path avoids their common vertex and we can translate that vertex to $1$. Thus
+\[
+ v_i(a_1)\ldots v_i(a_k)=\sum_j u^{a_1}_{ij}\ldots u^{a_k}_{ij}=1
+\]
+by the constant coordinate of the fixed vector equation. Inverse pairs cancel as well. Cutting out closed subpaths now gives every relator, proving that the $v_i$ are representations.
+
+Conversely the displayed presentation gives unitary matrices with the required conjugates by row and column orthogonality. Put $Y_i(a)=\sum_j u^a_{ij}\otimes g_j(a)$. These unitaries multiply to $1$ around each simple cycle by the same matching of columns. Thus they too represent $\Gamma$. For each index in the support of $M_w$ the corresponding product of the $Y_i(a)$ is therefore $1$. Applying the group trace in the second leg gives $(U_w M_w)_i=1$ there. These coordinates exhaust the squared norm by unitarity, so all others vanish.
+
+Among the individual terms, linking the $2$ nested pairs on $abb^{-1}a^{-1}$ gives $\xi_4$ for arbitrary $a,b$. Hence all projections $P_{ab}$ intertwine and all $p^c$ agree. Conversely a common $p$ commutes row by row with $v_i$. Every single block of product $1$ is then fixed by summing its column, and insertion gives all noncrossing partitions with such blocks, including every merged drawing. This is the free wreath product. For the partition description see Freslon \cite{fres} and Lemeux \cite{lem}.
+
+Finally take a magic unitary $p$ with a $2\times2$ corner having a rank $1$ projection on the diagonal and its complement off the diagonal, and identity elsewhere. Choose unitaries $V_c\in M_2(\mathbb C)$ and set
+\[
+ p^c_{ij}=V_c p_{ij}V_c^*,\qquad v_i(a)=V_{c(a)}V_{c(a^{-1})}^*.
+\]
+The products telescope on simple cycles, so these formulas satisfy the presentation. With several components we can choose distinct conjugates. Every component contains a neighbor of $1$, so this proves strictness.
+\end{proof}
+
+For the standard generators of $\mathbb Z_s$ the graph is a cycle for $3\leq s<\infty$ and a single edge at $s=2$. Removing $1$ leaves it connected. For $\mathbb Z$ we have $2$ components. Thus for phases, retaining the individual terms identifies the $2$ support projections of every entry and gives precisely the extra normality condition.
+
+\section{Fixed vectors of graph products}
+
+Can we obtain the tori and the easy groups by doing the same Haar integral? Let us replace each of our $r$ signs by a copy of the fundamental matrix of $O_d^+$, and form
+\[
+ U=diag(u_1,\ldots,u_r).
+\]
+We can require the entries of distinct matrices to commute, or leave the matrices free. At $d=1$ the matrices are signs, and we have the classical and free real tori. Replacing $O_d^+$ by $U_d^+$ gives the same construction for phases.
+
+The basis vector $e_i\otimes e_j$ specifies a copy $i$ and a coordinate $j$ in that copy. If we average over $i$ and keep $j$, the ranges of the resulting operators will give the easy fixed spaces, for $r$ large enough.
+
+\subsection*{The crossing rule}
+
+Take a simple graph $\Gamma$ on $1,\ldots,r$, joining the copies which are to commute. For instance, for $3$ signs we have
+\[
+\begin{tikzpicture}[x=.84cm,y=.84cm,baseline=0pt]
+ \draw[thick] (0,.4) to (2.6,.4);
+ \foreach \x/\a in {0/1,1.3/2,2.6/3}
+  \node[draw,circle,fill=white,inner sep=2.8pt] at (\x,.4) {$\a$};
+ \foreach \p/\a/\v in {4.4/2/1,9.4/3/0}{
+  \begin{scope}[shift={(\p,0)}]
+   \draw[blue!70!black,thick] (0,0) arc (180:0:1);
+   \draw[magenta!80!black,thick] (1,0) arc (180:0:1);
+   \foreach \x in {0,2} \fill (\x,0) circle (1.55pt) node[below=1.5pt] {$1$};
+   \foreach \x in {1,3} \fill (\x,0) circle (1.55pt) node[below=1.5pt] {$\a$};
+   \node at (1.5,-1) {$h(g_1g_{\a}g_1g_{\a})=\v$};
+  \end{scope}}
+\end{tikzpicture}
+\]
+where $h$ denotes the Haar state. We can move $g_2$ past $g_1$, but $g_3$ cannot move past $g_1$. Both drawings have a crossing. What matters is whether its $2$ colors are adjacent.
+
+Take the graph product of Caspers and Fima \cite{cf}, with a compact quantum group $G_i$ and a finite dimensional unitary representation $u_i$ on $H_i$ at vertex $i$. The complete and empty graphs give the direct and free products. Write
+\[
+ U=\bigoplus_{i=1}^r u_i,\qquad
+ U^\epsilon=U^{\epsilon_1}\otimes\ldots\otimes U^{\epsilon_n},
+\]
+where the signs select the representation and a unitary conjugate. Fixing the colors $i_1,\ldots,i_n$ gives a summand
+\[
+ w=u_{i_1}^{\epsilon_1}\otimes\ldots\otimes u_{i_n}^{\epsilon_n},\qquad
+ P_\Gamma(w)=(id\otimes h)(w).
+\]
+We seek this projection onto the fixed vectors of $w$ in terms of the local projections $P_i(v)$.
+
+For scalar moments this is the $\Lambda$-freeness of M{\l}otkowski \cite{ml}, or $\varepsilon$-independence for the adjacency matrix $\varepsilon$. See Speicher and Wysocza\'nski \cite{swy} and Ebrahimi-Fard, Patras and Speicher \cite{eps} for the cumulants, and Speicher and Weber \cite{swe} for quantum symmetries.
+
+\subsection*{The Boolean decomposition}
+
+For matrices we remove products of fixed vectors across a cut. This is the orthogonal Boolean decomposition of Tarrago and Wahl \cite{tw}, Section 9, in the planar algebra setting.
+
+\begin{prop}
+For a word $v=v_1\ldots v_k$ at vertex $i$, the operator
+\[
+ B_i(v)=P_i(v)\prod_{j=1}^{k-1}
+       \big(1-P_i(v_1\ldots v_j)\otimes 1\big)
+\]
+projects orthogonally onto the fixed vectors perpendicular to products across proper cuts. Its entries are the Boolean cumulants of the corresponding entries of the letters.
+\end{prop}
+\begin{proof}
+For words $a,b$ at the same vertex we have
+\[
+ (P_i(a)\otimes 1)P_i(ab)=P_i(a)\otimes P_i(b).
+\]
+Indeed, multiplication by $P_i(a)$ absorbs $a$ before Haar integration. Taking adjoints gives the other order. Applying this identity inside the longer of any $2$ initial segments shows that the projections in the product commute.
+
+Expanding the product amounts to selecting a set of cuts. The displayed identity gives a tensor product of Haar projections on the successive intervals, with sign $(-1)^{\#\text{ cuts}}$. On matrix entries this is exactly Boolean inversion.
+\end{proof}
+
+Here is a useful way to compute a matrix entry of $B_i$. Put $a^\circ=a-h_i(a)1$, with $h_i$ the local Haar state. For $3$ entries $a,b,c$ we have
+\[
+ h_i\big((a^\circ b)^\circ c\big)
+ =h_i(abc)-h_i(a)h_i(bc)-h_i(ab)h_i(c)+h_i(a)h_i(b)h_i(c).
+\]
+Each subtraction makes a cut. In general we center after each multiplication except the last, when we take the expectation.
+
+For a self-conjugate representation without fixed vectors, write $P_j$ for its Haar projection on $j$ legs. We have
+\[
+ B_2=P_2,\qquad B_4=P_4-P_2\otimes P_2.
+\]
+For a sign we obtain $B_4=0$. For $O_d^+$ with $d\geq2$, the $2$ noncrossing pairings on $4$ legs give independent tensors. The product $P_2\otimes P_2$ accounts for the line of the pairing $(12)(34)$, so $B_4$ has rank $1$. Thus a solid block of size $4$ occurs even with a category consisting entirely of pairings.
+
+\subsection*{The Haar integral}
+
+Use the drawings of Section 3, allowing singletons. Give position $k$ the color $i_k$. A drawing must pass the following tests,
+\[
+ \begin{array}{|c|l|}\hline
+ \text{solid block }V&\text{all points have the same color }i_V\\ \hline
+ \text{dashed link}&\text{the $2$ blocks have the same color}\\ \hline
+ \text{crossing of any $2$ arcs}&\text{their colors are joined in }\Gamma\\ \hline
+ \end{array}
+\]
+where the last rule applies to solid and dashed arcs alike. Put
+\[
+ B_\pi(w)=S_\pi\left(\bigotimes_{V\in\pi}B_{i_V}(w|V)\right)S_\pi^*,
+\]
+with $S_\pi$ the permutation putting the tensor legs back in the original order. This rearrangement is made on Hilbert spaces, without assuming that $S_\pi$ intertwines.
+
+For example, take $w$ with colors $1,2,2,1$, and assume that the letters have no fixed vectors at their own vertices. The inner pair can close, and we can then close the outer pair. For the colors $1,2,1,2$ this works only if $1,2$ are adjacent. For $4$ equal colors we must also include the one-block term. The nested pairs in this last case are already accounted for by $B_4$, and a link cancels the second occurrence. Thus for identical self-conjugate factors we obtain
+\[
+ \begin{array}{|c|c|c|}\hline
+ \text{colors}&1,2\text{ adjacent}&1,2\text{ nonadjacent}\\ \hline
+ 1221&P_{14}P_{23}&P_{14}P_{23}\\ \hline
+ 1212&P_{13}P_{24}&0\\ \hline
+ 1111&B_4+P_{12}P_{34}&B_4+P_{12}P_{34}\\ \hline
+ \end{array}
+\]
+where $P_{kl}$ denotes the local projection on legs $k,l$. In the first $2$ rows there is just one possible pairing of the correct colors.
+
+For the scalar Boolean formulas see Lenczewski \cite{len}, Corollary 8.1, and Gilliers and Jekel \cite{gj}, Proposition 2.18. We give the calculation for the projections, so as to see where the links occur.
+
+\begin{thm}
+The Haar projection for the word $w$ is given by
+\[
+ \boxed{\quad P_\Gamma(w)=\sum_{(\pi,L)}(-1)^{|L|}B_\pi(w)\quad}
+\]
+where $\pi$ is the solid partition and $L$ is the set of links, subject to the above rules. Summing out the links gives an orthogonal sum over the solid partitions admitting no link. For the empty graph we keep exactly the planar drawings. For the complete graph we may equivalently allow all crossings, even between equal colors.
+\end{thm}
+
+\begin{proof}
+We compute one matrix entry, say $h(a_1\ldots a_n)$, with $a_k$ of color $i_k$. By Caspers and Fima \cite{cf} the Haar state is the graph product state. It vanishes on a reduced word of positive length of centered elements. Here reduced means that between any $2$ equal colors there is a different color which is not adjacent to them.
+
+Read the entries from left to right. At each step we have a reduced word of centered elements, one for each open block, ordered by the last visit to that block. Suppose we read $a_k$ of color $i$. Can we move an open element $z$ of color $i$ to the end by the permitted commutations? At most one such element is available. Put
+\[
+ y=\begin{cases}
+ za_k&\text{if we can continue the block of }z,\\
+ a_k&\text{if we must start a new block}.
+ \end{cases}
+\]
+In the first case remove $z$ from its previous place. In both cases use the local Haar state $h_i$ to write
+\[
+ y=h_i(y)1+\big(y-h_i(y)1\big).
+\]
+The scalar closes the block. The centered term keeps it open at the end of the word. The word stays reduced, since an element movable to the end cannot be the only obstruction between $2$ other equal colors.
+
+Only choices leaving the empty word contribute. On each block the successive centerings give its Boolean cumulant as above. Their product is the required entry of $B_\pi(w)$.
+
+It remains to check which partitions occur. To continue a block from $p$ to $k$, we must move it past the open blocks last visited between $p$ and $k$. Their next visits are after $k$, so these are precisely the solid arcs crossing $(p,k)$ on the right. This gives the crossing rule.
+
+At a proposed opening $k$, an earlier block of the same color last visited at $p$ is available precisely when we can draw the link $(p,k)$. The crossing test on the right is the same as before. On the left any arc crossing the link already crosses the solid arc covering $k$ from $p$. Only the latest open block of that color can qualify, since the graph has no loops.
+
+The choices of links are independent. Indeed if $p<q<k<l$ for $2$ proposed links $(p,k),(q,l)$, the first link already crosses the solid arc starting at $q$. Thus wherever a block could have been continued, the attempted new opening contributes $1-1=0$. This proves the formula.
+
+Each surviving term is an orthogonal projection. Their sum is a projection, so testing on a vector in any one range proves pairwise orthogonality. Finally in the complete graph the surviving blocks are the successive intervals within each color. If we allow all crossings, the first opening of a second block of an active color has exactly one possible link, so still cancels. This proves the last assertion.
+\end{proof}
+
+Taking the direct sum over all color words gives the full fixed space of $U^\epsilon$. Bending the input legs gives all intertwiner spaces. At $d=1$ the projection for signs or phases is the indicator that the word reads $1$. The local projection $B_i$ detects precisely the first returns.
+
+\subsection*{Where the parameter comes from}
+
+For identical copies let us trace the full projection to obtain the moment of the character of $U$. In the direct product use unrestricted drawings, and in the free product use planar drawings. A link from $V$ to $W$ has weight $-\delta_{i_V i_W}$. Before inserting the link we had $r$ choices for the color of $V$. Now we have just one.
+
+Indeed each block links back at most once to an earlier block, so the links form a forest. Thus the number of colorings of a drawing is $r^{|\pi|-|L|}$. Its contribution to the character moment is
+\[
+ (-1)^{|L|}r^{|\pi|-|L|}\prod_{V\in\pi}rank\,B(w|V)
+ =\left(-\frac{1}{r}\right)^{|L|}\prod_{V\in\pi}r\,rank\,B(w|V),
+\]
+where the local word on $V$ uses only its signs. Dividing the character by $\sqrt r$ gives exactly the rule
+\[
+ b=-\frac{1}{r},\qquad c_V=r^{1-|V|/2}rank\,B(w|V).
+\]
+For centered characters the singletons disappear. For signs only pairs remain, all of weight $1$. Thus if $\mu_r$ is the law of the normalized sum of $r$ independent signs, the free calculation gives $\mu_r^\oplus$ at $b=-1/r$. As $r\to\infty$ we recover $\gamma^+$ for the standard Gaussian $\gamma$.
+
+\subsection*{Recovering the easy groups}
+
+We now keep the second indices. Suppose that at vertex $i$ the local fixed spaces are spanned by the tensors $\xi_\sigma$ of a category $D_i$. Recall that $\xi_\sigma$ sums the basis tensors whose indices are constant on each block of $\sigma$.
+
+\begin{prop}
+The fixed space of $w$ is spanned by the tensors obtained as follows. Choose a partition $\pi$ with constant color on each block and with the permitted solid crossings. On each $V\in\pi$ choose $\sigma_V$ in $D_{i_V}$ on the corresponding subword. Use the tensor of the union of the $\sigma_V$ placed back on the original points.
+\end{prop}
+\begin{proof}
+The projection formula gives one inclusion, since each $B_i$ has range in the local fixed space. Conversely, choose a block $V$ of $\pi$ with shortest span. Any other block having a point strictly between its ends must meet the outside, hence crosses $V$. The corresponding colors commute. We can therefore move the legs of $V$ together, insert the local fixed tensor and undo the moves by intertwining flips. Induction on the number of blocks proves invariance.
+\end{proof}
+
+For identical easy factors acting on $H$, identify the copies by the isometry $Jx=r^{-1/2}(x,\ldots,x)$. The compression by $J$ on every leg, using $\bar J$ for the minus signs, gives
+\[
+ A_\Gamma(\epsilon)=(J^\epsilon)^*P_\Gamma(U^\epsilon)J^\epsilon
+    =r^{-n}\sum_{i_1,\ldots,i_n}P_\Gamma(w).
+\]
+Even on $2$ legs for $O_d^+$ only the $r$ equal-color choices among the $r^2$ possibilities contribute, so $A_\Gamma(++)=P_2/r$. Thus we must take the range. Since the summands are orthogonal projections we have
+\[
+ \langle A_\Gamma(\epsilon)x,x\rangle
+ =r^{-n}\sum_{i_1,\ldots,i_n}\|P_\Gamma(w)x\|^2.
+\]
+The kernel is the intersection of the kernels, so the range is the span of the individual ranges.
+
+For a partition $\sigma$ let $X_\sigma$ be the graph with the blocks as vertices, joining crossing blocks. A graph homomorphism $X_\sigma\to\Gamma$ assigns colors to the blocks so that every crossing is permitted. These are exactly the colorings making $\sigma$ an $\varepsilon$-noncrossing partition. In the scalar moment formula of Speicher and Wysocza\'nski \cite{swy} each block of such a partition contributes a free cumulant.
+
+\begin{thm}
+Suppose the common category $D$ is noncrossing and block-stable, meaning that each block of an allowed partition belongs to $D$ separately with its inherited signs. Then
+\[
+ Ran\, A_\Gamma(\epsilon)=
+ span\{\xi_\sigma :
+       \text{each block of }\sigma\text{ belongs to }D,\quad X_\sigma\to\Gamma\}
+\]
+where $\sigma$ runs over partitions on the given word.
+\end{thm}
+
+\begin{proof}
+$2$ crossing blocks of the final partition in the proposition must belong to distinct outer blocks, since each local partition is noncrossing. Those outer blocks cross, so their colors give the required graph homomorphism. Block stability gives the individual block condition. Conversely, use a graph homomorphism to color the blocks and take each as its own outer block with the prescribed local invariant.
+\end{proof}
+
+For the empty graph we recover the original easy fixed space, since any noncrossing arrangement of allowed blocks is obtained by successive interval insertions. For the complete graph we can give a separate color to each block as soon as we have enough copies. In particular, on $n$ legs with $r\geq n/2$ we obtain
+\[
+\begin{array}{|c|c|c|}\hline
+ \text{local group}&\text{complete graph}&\text{empty graph}\\ \hline
+ O_d^+&Fix(O_d)&Fix(O_d^+)\\ \hline
+ U_d^+&Fix(U_d)&Fix(U_d^+)\\ \hline
+\end{array}
+\]
+where the fixed spaces are taken on the given word. Indeed the blocks are pairs in the first case and pairs of opposite signs in the second.
+
+Can we choose $r$ independently of the word length? We use the straightening by increasing subsequences of Baik and Rains \cite{br}. For the orthogonal determinant relations see also Lehrer and Zhang \cite{lz}.
+
+\begin{thm}
+For the complete graph on $r$ vertices with local group $O_d^+$, the compressed ranges agree with the fixed spaces of $O_d$ in all degrees exactly when $r\geq d$. With local group $U_d^+$, $r\geq 2d$ suffices for agreement with $U_d$ in all degrees and $r\geq d$ is necessary.
+\end{thm}
+\begin{proof}
+For necessity in both cases take $d$ mutually crossing pairs $(i,i+d)$, with the first $d$ points positive and the others negative in the unitary case. All pairing tensors in this degree are independent, as we see by assigning distinct indices to the pairs of any one pairing. The crossing graph is a clique of size $d$, requiring $d$ colors.
+
+For the orthogonal bound, list the pairs $(a_i,b_i)$ with $a_i<b_i$ and $a_1<\ldots<a_k$. Order the pairings lexicographically by the mates of $1,\ldots,2k$. Suppose we have
+\[
+ i_1<\ldots<i_{d+1},\qquad b_{i_1}<\ldots<b_{i_{d+1}}.
+\]
+Permute these $d+1$ right endpoints among their partners. The alternating sum of the resulting tensors is zero, since its coefficients contain a determinant of size $d+1$ and rank at most $d$. Every term except the original one is larger in our order. Indeed the earliest changed point is the first moved $a_i$, and its new mate is larger.
+
+By descending induction we need only pairings whose longest increasing subsequence of right ends has length at most $d$. Color a pair by the maximal length of such a subsequence ending there. In a single color the right ends decrease and the left ends increase. Hence those pairs are nested, as required.
+
+In the unitary case list the positive legs in order and use their negative mates as the sequence, ordering pairings by that sequence. The same antisymmetrization preserves opposite signs and gives $d$ decreasing subsequences. Split each subsequence according to which sign comes first on its pairs. Within each part the pairs are nested, giving at most $2d$ colors.
+\end{proof}
+
+With all plus signs before all minus signs, the last split is unnecessary and $d$ colors suffice. What goes wrong with mixed signs? In the word $+ - - +$ the pairs $(1,3),(2,4)$ cross, although the negative partners of the positive legs are in decreasing order. We need another argument.
+
+\subsection*{The number of colors}
+
+Draw the pairs as chords of a circle, each joining opposite signs. The question is whether the tensors of the $d$-colorable pairings span, with crossing chords required to have different colors. We do not have to color every pairing. For instance, for $d=2$ on the word $+ + + - - -$ we have
+\[
+ \xi_{123}=\xi_{132}+\xi_{213}+\xi_{321}-\xi_{231}-\xi_{312},
+\]
+where the subscripts list the partners of the plus signs among the $3$ minus signs, numbered in order. The only pairing requiring $3$ colors has disappeared.
+
+\begin{lem}\label{cliques}
+On every word the fixed space of $U_d$ is spanned by the tensors of pairings of opposite signs having no $d+1$ mutually crossing chords.
+\end{lem}
+\begin{proof}
+Suppose $d+1$ chords cross pairwise. Keep their positive ends fixed and permute their negative ends. The determinant relation above expresses the original tensor in terms of all the others. On the chosen points we lose at least one crossing, since in a family of mutually crossing chords each point must be paired with the point $d+1$ steps away in the cyclic list.
+
+An outside chord cuts this list into $p$ and $q$ points. It crosses at most $\min(p,q)$ chosen chords. It already crosses that many, since the smaller arc contains no complete pair. Thus each new diagram has fewer crossings in total. Induction proves the claim.
+\end{proof}
+
+Why is this not enough? On the left below we have drawn the $5$ chords
+\[
+ a=(1,4),\quad b=(3,6),\quad c=(5,8),\quad d=(7,10),\quad e=(2,9).
+\]
+On the right is their crossing graph. We have used the same letters on the $2$ sides.
+\[
+\begin{tikzpicture}[scale=1.48,baseline=0pt]
+ \draw[gray] (0,0) circle (1);
+ \foreach \k in {1,...,10}{
+  \coordinate (P\k) at ({126-36*\k}:1);
+  \fill (P\k) circle (.85pt);
+  \node[font=\small] at ({126-36*\k}:1.19){$\k$};
+ }
+ \foreach \i/\j/\t in {1/4/a,3/6/b,5/8/c,7/10/d,9/2/e}{
+  \draw[blue!75!black,thick] (P\i) to (P\j);
+  \node at ({126-36*\i-54}:.35) {$\t$};
+ }
+ \draw[->,semithick] (1.7,0) to (2.6,0);
+ \begin{scope}[xshift=4.3cm]
+ \foreach \k/\t in {0/a,1/b,2/c,3/d,4/e}{
+  \coordinate (Q\k) at ({36-72*\k}:.88);
+  \node at ({36-72*\k}:1.1){$\t$};
+ }
+ \draw[thick] (Q0) to (Q1) to (Q2) to (Q3) to (Q4) to cycle;
+ \foreach \k in {0,...,4} \fill[magenta] (Q\k) circle (1.65pt);
+ \end{scope}
+\end{tikzpicture}
+\]
+Each chord crosses its $2$ neighbors and no others. Thus there are no $3$ mutually crossing chords, but we need $3$ colors. This example occurs even for alternating signs, as all the chords join an odd to an even point.
+
+The pentagon explains why a second reduction is needed. The first reduction used the signs only to decide which ends to permute. In the next one we will read the signs on the neighbors of a chord, and the change of a sign will tell us where to apply the determinant relation.
+
+\begin{thm}\label{colors}
+For the complete graph $K_r$ with $r\geq d$ and local group $U_d^+$ we have
+\[
+ Ran\,A_{K_r}(\epsilon)=Fix_{U_d}(u^\epsilon)
+\]
+for every word of length at most $4r$. For $d=1,2$ this holds in every degree.
+\end{thm}
+\begin{proof}
+By Lemma~\ref{cliques} we can restrict attention to crossing graphs of clique number at most $d$. On at most $4r$ legs the graph has at most $2r$ vertices. If it needs more than $r$ colors, take a minimal subgraph needing $r+1$. By Gallai's theorem \cite{gallai} its complement is disconnected, since $2r<2(r+1)-1$. Thus its vertices split into $2$ parts of positive size with all edges between them. Restore all original edges within the parts.
+
+In each part the chords cross a fixed chord of the other part. Order their ends along the $2$ successive arcs cut out by that chord. A crossing means that the $2$ orders agree on the pair. Thus coloring by the length of the longest increasing subsequence ending at each chord uses exactly the clique number of the part. These $2$ clique numbers add up to at most $d$, giving a contradiction.
+
+For $d=1$ the lemma suffices. For $d=2$ we have no crossing triangle. Fix a chord $y$ and read the ends of its neighbors along the clockwise arc from its positive end to its negative end. The other ends occur in reverse order, since no $2$ neighbors cross.
+
+Suppose that the signs read on this arc are not constant. Take consecutive neighbors $x,z$ where the sign changes. Label the $6$ ends cyclically as below, from $1$ to $6$. We may interchange the signs, so that the ends $3,4$ have signs $-,+$, respectively.
+\[
+\begin{tikzpicture}[scale=1.24,baseline=0pt]
+ \draw[gray] (0,0) circle (1);
+ \foreach \k/\t in {1/{1^+},2/{2},3/{3^-},4/{4^+},5/{5},6/{6^-}}{
+  \coordinate (P\k) at ({210-60*\k}:1);
+  \fill (P\k) circle (1.1pt);
+  \node at ({210-60*\k}:1.31){$\t$};
+ }
+ \draw[thick,blue!75!black] (P1) to (P3) (P4) to (P6);
+ \draw[thick,magenta] (P2) to (P5);
+ \node at (-.41,.7) {$x$};
+ \node at (.41,-.7) {$z$};
+ \node at (.2,.25) {$y$};
+ \draw[gray,dashed] (-1,0) to (1,0);
+ \node[anchor=west] at (2,0) {$x=(1,3),\quad y=(2,5),\quad z=(4,6).$};
+\end{tikzpicture}
+\]
+Any pairing of these $6$ points with at least $2$ crossings has a chord crossing both others. It must join opposite points of the hexagon, hence must be $y$, since $(1,4),(3,6)$ join equal signs. To cross $y$ twice we must then use $x,z$. Thus all other terms of the determinant have fewer crossings on these $6$ points.
+
+An outside chord can gain crossings only if each side of it contains a whole old pair, by the same count as in Lemma~\ref{cliques}. These pairs must be $x,z$. But then the chord has ends in the gaps $(6,1)$ and $(3,4)$. It would cross $y$ between $x,z$, like the dashed chord in the picture. This contradicts consecutiveness. The determinant therefore replaces this diagram by diagrams with fewer crossings. Repeating both reductions terminates.
+
+Color each chord by the common sign of the neighbor ends on its clockwise arc from $+$ to $-$, using either sign for an isolated chord. If the arc of $x$ contains the positive end of $y$, the arc of $y$ contains the negative end of $x$, and conversely. This is the desired coloring.
+\end{proof}
+
+For $r=d=3$ this settles all words up to length $12$. There are also longer words where the first argument works with a small change. Suppose that after a cyclic rotation the word has the form
+\[
+ +^p\,\eta\, -^q,\qquad |\eta|\leq d+1.
+\]
+Use the $d$ decreasing subsequences as before, coloring only the pairs with the plus sign first. Both ends of any remaining pair lie in $\eta$. At most $d-1$ points lie between them, so at most $d-1$ other chords cross it. We can color these remaining pairs one at a time.
+
+\begin{question}
+For $d\geq3$, on any cyclic word in $+,-$, do the pairing tensors of opposite signs with $d$-colorable crossing graph span all the fixed vectors of $U_d$?
+\end{question}
+
+A positive answer would give the same sharp number of copies in the orthogonal and unitary cases. In both cases we can already keep $r$ fixed throughout the tensor category.
+
+\section{The equations of the spheres and tori}
+
+So far the space was given and we computed moments. Can we proceed in the other direction and obtain the space by prescribing a moment? Let us first take a point $x$ on the ordinary real sphere. For independent and free signs put
+\[
+ X=\sum_i x_i g_i,\qquad Y=\sum_i x_i g_i^+ .
+\]
+The word count of Section 1 now gives
+\[
+ E(X^4)=3-2\sum_i x_i^4,\qquad E(Y^4)=2-\sum_i x_i^4.
+\]
+We want the $4$th moment to change by $1-1/N$, as it does for $N$ equal summands. This happens precisely when
+\[
+ 0=\sum_i x_i^4-\frac{1}{N}=\sum_i\left(x_i^2-\frac{1}{N}\right)^2.
+\]
+Thus $x_i=\pm1/\sqrt N$ for all $i$. We have obtained the real torus as the set of points of the sphere where the probability calculation works.
+
+For instance, on the circle write $x=(\cos u,\sin u)$. Then
+\[
+ E(X^4)-E(Y^4)=2\cos^2u\sin^2u=\frac{\sin^2(2u)}{2}.
+\]
+The maximum $1/2$ occurs at the $4$ vertices of the inscribed square with sides parallel to the axes. At the $4$ points on the axes we have only one sign and the difference vanishes.
+
+\subsection*{Noncommuting coordinates}
+
+Start with the free real sphere, so that $x_i=x_i^*$ and $\sum_i x_i^2=1$. Put the signs in a second tensor factor and integrate them there. Only one term in our calculation needs attention. The crossing contributes
+\[
+ \sum_{ij}x_ix_jx_ix_j
+ =1-\frac{1}{2}\sum_{ij}[x_i,x_j][x_i,x_j]^* .
+\]
+Indeed, expanding the commutators gives $2$ terms summing separately to $1$, and $2$ copies of the crossing with a minus sign. Thus the torus condition on the moduli survives, and the crossing supplies the commutation relations. Let us prove this simultaneously for signs and phases.
+
+Write $S,T$ for the classical sphere and torus, and $S^+,T^+$ for their free analogues, real or complex. We use the universal sphere relations $\sum p_i=\sum q_i=1$ with $p_i=x_i^*x_i$, $q_i=x_ix_i^*$. In the real case $x_i=x_i^*$. The equation $p_i=q_i=1/N$ gives the free torus. We will not require a measure on the sphere.
+
+For $t=1/m$ with $m$ a positive integer take $Z_i$ to be the sum of $m$ independent uniform phases divided by $\sqrt m$, and $W_i$ the corresponding sum of free Haar unitaries. All copies used for different $i$ are independent on the first side and free on the second. For $t=0$ use standard complex Gaussians and circular variables, normalized by $E(ZZ^*)=1$. In the real case use signs for $t=1/m$, Gaussians and semicircles for $t=0$. Put
+\[
+ X=\sum_i x_i\otimes Z_i,\qquad Y=\sum_i x_i\otimes W_i
+\]
+and write $E$ for expectation in the second factor alone. Only polynomial moments are used. Consider
+\[
+ \begin{split}
+ D_F&=2-t/N-\frac{1}{2} E\big((YY^*)^2+(Y^*Y)^2\big),\\
+ D_C&=1-t/N-Re\, E\big(XX^*X^*X-YY^*Y^*Y\big).
+ \end{split}
+\]
+Why the order $+ - - +$ in the second line? Of the $2$ ways of matching opposite signs, one gives the consecutive pairs and the other gives the crossing. For $+-+-$, in contrast, both matchings are planar.
+
+The second expression is the $4$th-order discrepancy for $\Lambda_{t/N}$ on the word $+ - - +$. Indeed in the notation of Section 1 the one crossing pairing contributes $s=t/N$ to the change of cumulants. Equivalently the predicted $4$th moment decreases by $1-s$ on this word. All the relevant second moments are scalar by the sphere relations.
+
+\begin{thm}
+For $t=0$ or $t=1/m$ put $C_{ij}=[x_i,x_j^*]$. In the sphere algebra we have
+\[
+ \begin{split}
+ D_F&=\frac{t}{2}\sum_i\big((p_i-1/N)^2+(q_i-1/N)^2\big),\\
+ D_C&=D_F+\frac{1}{2}\sum_{i\ne j} C_{ij} C_{ij}^*
+               +\frac{1-t}{2}\sum_i C_{ii}C_{ii}^* .
+ \end{split}
+\]
+In particular these are positive elements. The quotients by the closed ideals generated separately by the $2$ elements are the function algebras of the following spaces
+\[
+ \begin{array}{|c|c|c|}\hline
+ &D_C=0&D_F=0\\ \hline
+ t=0      &S&S^+\\ \hline
+ t=1/m    &T&T^+\\ \hline
+ \end{array}
+\]
+in both the real and complex cases. Here the spheres and tori are taken with the same $N$ coordinates.
+\end{thm}
+\begin{proof}
+For phases the $2$ free alternating moments are $2-t\sum_i q_i^2$ and $2-t\sum_i p_i^2$. The $2$ planar pairings each give one, and the alternating $4$th cumulant is $-t$. On the word $+ - - +$ the free moment is one. The classical cross pairing contributes $\sum_{ij} x_i x_j^*x_i^*x_j$ and the classical $4$th cumulant subtracts $t\sum_i q_i p_i$. Consequently
+\[
+ E(XX^*X^*X-YY^*Y^*Y)
+ =\sum_{ij}x_i x_j^*x_i^*x_j-t\sum_i q_i p_i.
+\]
+The cumulant values follow by counting the $2$ matched pairs for one phase and dividing the $4$th cumulants by $m$. In the real case both $4$th moments have the extra pairing $(14)(23)$. The classical and free $4$th cumulants are $-2t,-t$, so the same difference holds. At zero these computations are Wick's $2$ rules.
+
+The alternating moments give the first identity. For the second, direct multiplication gives
+\[
+ \frac{1}{2}\sum_{ij}C_{ij}C_{ij}^*
+ =1-Re\sum_{ij}x_i x_j^*x_i^*x_j,\qquad C_{ii}=q_i-p_i .
+\]
+Substitution proves the formula without commuting any coefficients.
+
+In any quotient where a sum of squares is zero each summand vanishes. At zero the free condition is void and the classical condition gives normality and commutation with all adjoints, hence commutation by Fuglede's theorem. For $t>0$ the free condition says that $\sqrt N x_i$ are unitaries, involutions in the real case. The remaining commutators then impose exactly classicality. The converse in each case follows by substitution.
+\end{proof}
+
+These equations have an all-orders interpretation. Write $L=mN$ when $t=1/m$, and use $L=\infty$ at $t=0$. By the standard law at $L$ we mean the normalized sum of $L$ original letters, using the central limit laws at infinity.
+
+\begin{cor}
+The relation $D_F=0$ is equivalent to all the $E$-moments of $Y$ being those of the standard free law at $L$, times the identity. The relation $D_C=0$ is equivalent to the correspondence $\Lambda_{1/L}$ between $X$ and $Y$ on all words after applying every state of the coefficient algebra. On this quotient both laws are standard at $L$.
+\end{cor}
+\begin{proof}
+At zero, evaluate the free Wick rule from the inside out. Removing adjacent pairs uses the sphere equations, giving the standard free law. At $t>0$ a freely trivial word in the $mN$ letters reduces by successive cancellations. Each removal in the coefficients contributes $1/N$, with the additional factor $1/m$ from the normalization. This proves the forward free assertion. The converse follows from the alternating $4$th moments.
+
+On the classical quotient at zero an ordinary linear combination of independent standard Gaussians with a unit coefficient vector is standard. On the classical torus a coefficient absorbs a sign or phase and supplies the common modulus $1/\sqrt N$. Thus the classical moments too have the asserted values pointwise. The common increment formula and its limit give the correspondence. Conversely the $4$th moment of the word $+ - - +$ in every state gives $D_C=0$, since states separate selfadjoint elements.
+\end{proof}
+
+For example, with $t=1$ in the real case the entire comparison reduces to
+\[
+ \boxed{\quad
+  1-\frac{1}{N}-E(X^4-Y^4)
+     =\sum_i(x_i^2-1/N)^2+
+          \frac{1}{2}\sum_{i,j}[x_i,x_j][x_i,x_j]^* .\quad}
+\]
+For the free condition the first line of the theorem gives
+\[
+ 2-\frac{1}{N}-E(Y^4)=\sum_i(x_i^2-1/N)^2.
+\]
+We have proved Theorem~\ref{introD}. Thus the correction $1/N$ coming from a single link prescribes the modulus of every coordinate. The extra commutator term in the comparison with the classical moment is exactly what makes the torus classical.
+
+\subsection*{Truncated characters}
+
+A truncated character is the sum of the first $N=[tn]$ diagonal entries in dimension $n$. For easy quantum groups the basic limit laws and the criterion for freeness of the limiting increments can be found in \cite{fp} and \cite[Theorem 11.4]{uniform}, respectively. For the $4$ tori we can compute the laws at every $N\geq1$. Write $\epsilon$ for a symmetric sign, $u$ for a uniform phase on $\mathbb T$ and $A$ for the arcsine law of $u+\bar u=2\cos\theta$ with uniform angle $\theta$. Write $K_d$ for the unscaled adjacency law of the regular tree of degree $d$, taking $K_1$ to be the sign law.
+
+For signs we use the truncated character $\chi_t$ itself. For phases we use the selfadjoint sum $\chi_t+\chi_t^*$. Thus the $2$ classical variables are
+\[
+ g_1+\ldots+g_N,\qquad
+ (u_1+u_1^*)+\ldots+(u_N+u_N^*).
+\]
+They have variances $N$ and $2N$, respectively. Both sums have exactly $N$ summands when counted in the indicated way.
+
+\begin{thm}
+The extreme parameter is $1/N$ for both the sum of $N$ independent signs and the sum of $N$ independent variables of law $A$. In particular
+\[
+ \mathcal L(law(\epsilon)^{*N})=K_N,\qquad
+ \mathcal L(A^{*N})=K_{2N}
+\]
+for the selfadjoint observables of the real and complex tori, respectively.
+\end{thm}
+
+\begin{proof}
+The characteristic functions of the individual summands are $\cos t$ and $J_0(2t)$. Each has a simple zero. For the latter, existence follows also from the alternating series for $J_0(3)<0$ and $J_0(0)=1$, and simplicity follows from uniqueness for the Bessel equation away from zero. Any classical root of a compactly supported law has compact support. Its characteristic function is therefore entire. A zero of multiplicity $N$ in the characteristic function of the sum forces every root order to divide $N$. This proves maximality.
+
+Freely independent signs give the adjacency law on the tree of reduced words in $N$ involutions. The sum of $N$ free Haar unitaries and their adjoints gives the corresponding law on the tree of reduced words in $N$ generators and their inverses. This gives the $2$ degrees, as in Kesten \cite{kes}. Equivalently $A=K_2$ is the free sum of $2$ signs.
+\end{proof}
+
+For signs the normalized laws are $\mu=M(0,-1/N)$ and $\mu^\oplus$. See Akiyama and Yoshida \cite{ay} and Anshelevich \cite{mart} for the binomial case. For phases $\Lambda_{1/N}$ still works, but $A^{*N}$ is continuous and compactly supported. A compactly supported classical Meixner law has finite support.
+
+Put $X_j=\epsilon_j/\sqrt N$ and let $Y_j$ be the free copies. The normalized sums $X,Y$ have monic polynomials
+\[
+ P_n(X)=\sum_{i_1,\ldots,i_n\ \text{distinct}} X_{i_1}\ldots X_{i_n},\qquad
+ Q_n(Y)=\sum_{i_j\ne i_{j+1}\ (1\leq j<n)}Y_{i_1}\ldots Y_{i_n}.
+\]
+Indeed left multiplication either extends the word or cancels an equal letter, using $X_i^2=Y_i^2=1/N$. In the first sum each shorter word occurs with coefficient $n(N-n+1)/N$. In the second the coefficient is $1$ in degree one and $(N-1)/N$ thereafter. This gives the $2$ recurrences. The generating functions are
+\[
+ \begin{split}
+ \mathcal P(z,x)&=(1+z/\sqrt N)^{(N+x\sqrt N)/2}
+                 (1-z/\sqrt N)^{(N-x\sqrt N)/2},\\
+ \mathcal Q(z,x)&=\frac{1-z^2/N}{1-xz+(1-1/N)z^2}.
+ \end{split}
+\]
+The change from distinct indices to adjacent distinct indices is therefore exactly the logarithmic derivative identity of Theorem~\ref{cubic}.
+
+For phases take the sum of $N$ variables of law $A$ divided by $\sqrt{2N}$. The increment has reciprocal Cauchy transform $\sqrt{z^2-2/N}$, with branch asymptotic to $z$. Thus $b=-1/N$ and $\rho=SC_{1/(2N)}$, since $N(z-\sqrt{z^2-2/N})$ is its Cauchy transform. In particular
+\[
+ K(t)=N\log I_0(\sqrt{2/N}\,t),\qquad
+ V_F(m)=1-\frac{m^2}{2N},\qquad
+ V_C(m)=1-\frac{3m^2}{4N}+O(m^4),
+\]
+where $I_j$ are the modified Bessel functions. Only the free generating kernel produces orthogonal polynomials in this example.
+
+There is a useful check on Theorem~\ref{variance}. Put $r=\sqrt{2/N}\,t$, $q=I_1(r)/I_0(r)$, so $m=\sqrt{2N}\,q$. Differentiation gives $V_C=2q'$ and $V_F=1-q^2$. Since $2I_1'=I_0+I_2$, we obtain
+\[
+ V_F(m)-V_C(m)
+ =\frac{I_1(r)^2-I_0(r)I_2(r)}{I_0(r)^2}.
+\]
+Thus the comparison on the common interval is exactly the Tur\'an inequality at order one. The classical inequality holds for all $r\ne 0$ with the polynomial continuation of $V_F$, see Baricz and Ponnusamy \cite{bar}.
+
+For $\chi=\sum_{j=1}^N u_j$ and its free analogue $\psi$ we must keep the order of the stars. For a word $\epsilon$ in $1,*$, with $k_{\epsilon|V}$ the classical cumulant of the subword on $V$ of $\chi,\chi^*$, we have
+\[
+ \tau\big(\psi^{\epsilon_1}\ldots\psi^{\epsilon_n}\big)
+  =\sum_{\pi\in P(n)} N^{|\bar\pi|-|\pi|}
+                  \prod_{V\in\pi} k_{\epsilon|V}.
+\]
+Indeed, Proposition~\ref{connected} works word by word, since the proof groups partitions without changing the order within a block. The joint classical cumulants of the sum are $N$ times those of one phase, and the same assertion holds freely. This gives the full $*$-law even though $\psi$ is generally nonnormal.
+
+For example, $\tau(\psi\psi\psi^*\psi^*)=N^2$, whereas $\tau((\psi\psi^*)^2)=2N^2-N$. Classically both moments are $2N^2-N$. The difference at order $4$ is lost if one retains only the selfadjoint sum.
+
+\subsection*{A test for equal weights}
+
+We now vary the coefficients of a truncated character. After normalization this is a question about ordinary points of a sphere.
+
+\begin{prop}
+Let $a_i$ be real for signs and complex for phases, with $\sum_i|a_i|^2=1$. Write $\mu,\nu$ for the laws of the corresponding weighted sums of independent and free signs, or of the real parts of the phase sums multiplied by $\sqrt2$. Then $\Lambda_s\mu=\nu$ for some real $s$ if and only if all nonzero $a_i$ have the same modulus. In this case $s$ is the reciprocal of the number of nonzero coefficients. Agreement through degree $6$ suffices.
+\end{prop}
+\begin{proof}
+Write $A_j=\sum_i |a_i|^j$. The phases of coefficients can be absorbed in the generators, and the same holds for signs of real coefficients. For one normalized summand the cumulants are
+\[
+\begin{array}{|c|r|r|r|r|}\hline
+ &k_4&\kappa_4&k_6&\kappa_6\\ \hline
+ \text{sign}&-2&-1&16&2\\ \hline
+ \text{phase projection}&-3/2&-1/2&10&1/2\\ \hline
+ \end{array}
+\]
+by direct integration. In each column the corresponding cumulant of a sum is multiplied by $A_j$. At order $4$ the matching condition gives $s=A_4$. By Proposition~\ref{connected} and symmetry,
+\[
+ \kappa_6(\Lambda_s\mu)=k_6(\mu)+9s k_4(\mu)+4s^2.
+\]
+Indeed there are $9$ connected partitions of type $(4,2)$ and $4$ connected pairings. Subtracting $\kappa_6(\nu)$ gives $14(A_6-A_4^2)$ for signs and $19(A_6-A_4^2)/2$ for phases. Equality in Cauchy-Schwarz for $(|a_i|^3)_i$ and $(|a_i|)_i$ proves necessity. The common increment formula gives sufficiency.
+\end{proof}
+
+Thus at a prescribed value $s=1/N$ the $4$th moment already singles out the full torus. When $s$ is left free, $2$ more degrees single out the union of the flat tori on all coordinate subsets.
+
+\subsection*{Why the indices matter}
+
+Let us test the limits of the scalar correspondence. By Section 2 we can pass in several steps from a group to its torus, separating the indices into smaller and smaller cells. Does every intermediate step have its own value of $s$? In Section 11 we kept the same local group on the $2$ sides. In Section 2 we can instead start with $O_N,O_N^+$ and make both matrices block diagonal with cell sizes $d_1,\ldots,d_r$. Their block groups are
+\[
+ O_{d_1}\times\ldots\times O_{d_r},\qquad
+ O_{d_1}^+*\ldots*O_{d_r}^+,
+\]
+respectively. This follows at once from the universal relations. Each individual block is now liberated as well.
+
+\begin{lem}
+Let $\mu,\nu$ have compact support and suppose $\Lambda_s\mu=\nu$ formally for a real $s\ne 0$. For every zero of order $k$ of the entire function $M_\mu$, the number $sk$ is a positive integer.
+\end{lem}
+\begin{proof}
+The germ $M_\mu^s$ at zero is the exponential moment series of the formal free power $\nu^{\boxplus s}$. Its ordinary moment series is $w(z)/z$, where
+\[
+ w=z\big(1+s w R_\nu(w)\big),\qquad w(0)=0.
+\]
+Since $R_\nu$ is analytic at zero, inversion gives a positive radius of convergence for the ordinary series. The exponential series therefore extends to an entire function $B$. We have $B'/B=sM_\mu'/M_\mu$ near zero and hence meromorphically on the plane. At the given zero the residue $sk$ must be the order of a zero of $B$.
+\end{proof}
+
+\begin{thm}
+Let $\mu,\nu$ be the laws of the full unscaled characters of these $2$ block groups. Then $\Lambda_s\mu=\nu$ for some real $s$ as moment sequences if and only if $d_1=\ldots=d_r=1$. In that case $s=1/r$.
+\end{thm}
+\begin{proof}
+Let $a$ count the cells of size one. Their characters are signs. For $d\geq2$ the classical character has variance one and $4$th moment $3$ by the $3$ independent pairing tensors on $4$ legs. The free character is semicircular. Thus
+\[
+ k_2(\mu)=r,\qquad k_4(\mu)=-2a,\qquad
+ \kappa_4(\nu)=-a,\qquad s=a/r^2 .
+\]
+When $a=0$ this would force the compactly supported classical sum to have Gaussian moments, which is impossible. When $a=r$ we have the original torus construction.
+
+Suppose $0<a<r$. The entire function $M_\mu$ has a zero of exact order $a$ at $i\pi/2$. In fact each sign supplies a simple zero, and every remaining factor is strictly positive there. To see the latter, its character $Z$ is symmetric with $E(Z^6)\leq15$ by the spanning pairings. Using the lower Taylor bound for cosine through degree $6$ gives, with $v=\pi^2/8$,
+\[
+ E(\cos(\pi Z/2))\geq 1-v+v^2/2-v^3/6>0 .
+\]
+The bound follows by successive integration starting with $\cos x\leq 1$, and the polynomial is positive up to $v=3/2$.
+
+By the lemma, $sa=a^2/r^2$ must be a positive integer. This contradicts $0<a<r$.
+\end{proof}
+
+Even a block of size $2$ prevents this description of the full character.
+
+\subsection*{The case of $2$ coordinates}
+
+For $2$ signs $g,h$ the Cayley graphs of $\mathbb Z_2\times\mathbb Z_2$ and $\mathbb Z_2*\mathbb Z_2$ are
+\[
+\begin{tikzpicture}[x=1.04cm,y=1cm,baseline=0pt]
+ \draw[blue!70!black,thick] (0,0) to node[below] {$g$} (1.7,0) (0,1.35) to node[above] {$g$} (1.7,1.35);
+ \draw[magenta,thick] (0,0) to node[left] {$h$} (0,1.35) (1.7,0) to node[right] {$h$} (1.7,1.35);
+ \foreach \x/\y in {0/0,0/1.35,1.7/1.35,1.7/0} \fill (\x,\y) circle(1.7pt);
+ \foreach \x in {4,6,8,10} \draw[blue!70!black,thick] (\x,.65) to node[above] {$g$} (\x+1,.65);
+ \foreach \x in {3,5,7,9,11} \draw[magenta,thick] (\x,.65) to node[above] {$h$} (\x+1,.65);
+ \foreach \x in {3,...,12} \fill (\x,.65) circle(1.7pt);
+ \node at (2.65,.69) {$\ldots$};
+ \node at (12.35,.69) {$\ldots$};
+ \node[below] at (0,0) {$1$};
+ \node[below] at (6,.65) {$1$};
+\end{tikzpicture}
+\]
+so $ghgh$ goes around the square and straight along the line. To return to $1$ in $2k$ steps we need even counts of both letters on the square, and $k$ steps in each direction on the line. Thus the moments of $(g+h)/\sqrt2$ in degree $2k\geq2$ are respectively
+\[
+ \frac{2^{2k-1}}{2^k}=2^{k-1},\qquad
+ \frac{1}{2^k}\binom{2k}{k}.
+\]
+These are the binomial and arcsine moments. In particular we pass from $2$ to $3/2$ in degree $4$.
+
+What about the sphere equations? Take
+\[
+ x_1=\frac{1}{\sqrt2}\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ x_2=\frac{1}{\sqrt2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ [x_1,x_2]=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Since $x_1^2=x_2^2=1/2$ and the commutator is unitary, the defects $D_F,D_C$ at $t=1$ are $0$ and $1$. Thus this matrix point belongs to the free torus and fails the classical equation.
+
+\subsection*{The $2$ questions}
+
+We can add the binomial laws to $\mu\to\mu^+$. To include all Meixner laws we keep $s$, and to include the tori we keep the indices of the partition tensors. For sums of signs this gives
+\[
+ \begin{array}{ccc}
+ \mu_N &\longrightarrow&\mu_N^\oplus=\Lambda_{1/N}\mu_N\\
+ \big\downarrow&&\big\downarrow\\
+ \gamma&\longrightarrow&\gamma^+=\Lambda_0\gamma .
+ \end{array}
+\]
+Here $\mu_N$ is the normalized binomial law and $\gamma$ its Gaussian limit. Horizontally we remove crossings. Vertically the link $-\delta_{ij}$, of average weight $-1/N$, disappears as $N\to\infty$.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{.7pt}\setlength{\parsep}{0pt}
+
+\bibitem{ag} J. Agler and J.E. McCarthy, Complete Nevanlinna-Pick kernels, \emph{J. Funct. Anal.} \textbf{175} (2000), 111-124.
+
+\bibitem{ay} M. Akiyama and H. Yoshida, The orthogonal polynomials for a linear sum of a free family of projections, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{2} (1999), 627-643.
+
+\bibitem{q} M. Anshelevich, Partition-dependent stochastic measures and $q$-deformed cumulants, \emph{Doc. Math.} \textbf{6} (2001), 343-384.
+
+\bibitem{mart} M. Anshelevich, Free martingale polynomials, \emph{J. Funct. Anal.} \textbf{201} (2003), 228-261.
+
+\bibitem{app} M. Anshelevich, Appell polynomials and their relatives, \emph{Int. Math. Res. Not.} \textbf{65} (2004), 3469-3531.
+
+\bibitem{evol} M. Anshelevich, Free evolution on algebras with two states, \emph{J. Reine Angew. Math.} \textbf{638} (2010), 75-101.
+
+\bibitem{mash} M. Anshelevich and J. Mashburn, Fock representation of free convolution powers, \emph{J. Operator Theory} \textbf{92} (2024), 77-99.
+
+\bibitem{am} M. Anshelevich and W. M{\l}otkowski, Semigroups of distributions with linear Jacobi parameters, \emph{J. Theoret. Probab.} \textbf{25} (2012), 1173-1206.
+
+\bibitem{ah} O. Arizmendi and T. Hasebe, Semigroups related to additive and multiplicative, free and Boolean convolutions, \emph{Studia Math.} \textbf{215} (2013), 157-185.
+
+\bibitem{ahlv} O. Arizmendi, T. Hasebe, F. Lehner and C. Vargas, Relations between cumulants in noncommutative probability, \emph{Adv. Math.} \textbf{282} (2015), 56-92.
+
+\bibitem{tori} Astra and Teo, Quantum isometries of noncommutative tori and complex spheres, zenodo:25141189 (2026).
+
+\bibitem{br} J. Baik and E.M. Rains, Algebraic aspects of increasing subsequences, \emph{Duke Math. J.} \textbf{109} (2001), 1-65.
+
+\bibitem{fp} T. Banica, Methods of free probability, arXiv:2208.07515 (2026).
+
+\bibitem{liberation} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461-1501.
+
+\bibitem{bar} \'A. Baricz and S. Ponnusamy, On Tur\'an type inequalities for modified Bessel functions, \emph{Proc. Amer. Math. Soc.} \textbf{141} (2013), 523-532.
+
+\bibitem{bn} S.T. Belinschi and A. Nica, On a remarkable semigroup of homomorphisms with respect to free multiplicative convolution, \emph{Indiana Univ. Math. J.} \textbf{57} (2008), 1679-1714.
+
+\bibitem{bg} F. Benaych-Georges and T. Cabanal-Duvillard, Mar\v cenko-Pastur theorem and Bercovici-Pata bijections for heavy-tailed or localized vectors, \emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{9} (2012), 685-715.
+
+\bibitem{bp} H. Bercovici and V. Pata, Stable laws and domains of attraction in free probability theory, with an appendix by P. Biane, \emph{Ann. of Math.} \textbf{149} (1999), 1023-1060.
+
+\bibitem{bb} M. Bo\.zejko and W. Bryc, On a class of free L\'evy laws related to a regression problem, \emph{J. Funct. Anal.} \textbf{236} (2006), 59-77.
+
+\bibitem{bd1} M. Bo\.zejko and N. Demni, Generating functions of Cauchy-Stieltjes type for orthogonal polynomials, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{12} (2009), 91-98.
+
+\bibitem{bd2} M. Bo\.zejko and N. Demni, Topics on Meixner families, \emph{Banach Center Publ.} \textbf{89} (2010), 61-74.
+
+\bibitem{bs} M. Bo\.zejko and R. Speicher, Interpolations between bosonic and fermionic relations given by generalized Brownian motions, \emph{Math. Z.} \textbf{222} (1996), 135-160.
+
+\bibitem{bryc} W. Bryc, Free exponential families as kernel families, \emph{Demonstr. Math.} \textbf{42} (2009), 657-672.
+
+\bibitem{bi} W. Bryc and M.E.H. Ismail, Approximation operators, exponential, $q$-exponential, and free exponential families, arXiv:math/0512224 (2005).
+
+\bibitem{bw} W. Bryc and J. Weso{\l}owski, Conditional moments of $q$-Meixner processes, \emph{Probab. Theory Relat. Fields} \textbf{131} (2005), 415-441.
+
+\bibitem{cf} M. Caspers and P. Fima, Graph products of operator algebras, \emph{J. Noncommut. Geom.} \textbf{11} (2017), 367-411.
+
+\bibitem{dem} N. Demni, Ultraspherical type generating functions for orthogonal polynomials, \emph{Probab. Math. Statist.} \textbf{29} (2009), 281-296.
+
+\bibitem{eps} K. Ebrahimi-Fard, F. Patras and R. Speicher, $\epsilon$-noncrossing partitions and cumulants in free probability, \emph{Int. Math. Res. Not.} \textbf{23} (2018), 7156-7170.
+
+\bibitem{fak} R. Fakhfakh, Characterization of quadratic Cauchy-Stieltjes kernel families based on the orthogonality of polynomials, \emph{J. Math. Anal. Appl.} \textbf{459} (2018), 577-589.
+
+\bibitem{fei} P. Feinsilver, Some classes of orthogonal polynomials associated with martingales, \emph{Proc. Amer. Math. Soc.} \textbf{98} (1986), 298-302.
+
+\bibitem{fres} A. Freslon, On the partition approach to Schur-Weyl duality and free quantum groups, with an appendix by A. Chirvasitu, \emph{Transform. Groups} \textbf{22} (2017), 707-751.
+
+\bibitem{gallai} T. Gallai, Kritische Graphen II, \emph{Publ. Math. Inst. Hungar. Acad. Sci.} \textbf{8} (1963), 373-395.
+
+\bibitem{gj} N. Gilliers and D. Jekel, Bigraph independence: a mixture of the five natural independences, arXiv:2601.15215 (2026).
+
+\bibitem{grom} D. Gromada, Compact matrix quantum groups and their representation categories, Ph.D. thesis, Saarland University (2020).
+
+\bibitem{kes} H. Kesten, Symmetric random walks on groups, \emph{Trans. Amer. Math. Soc.} \textbf{92} (1959), 336-354.
+
+\bibitem{lz} G. Lehrer and R. Zhang, The second fundamental theorem of invariant theory for the orthogonal group, \emph{Ann. of Math.} \textbf{176} (2012), 2031-2054.
+
+\bibitem{leh} F. Lehner, Free cumulants and enumeration of connected partitions, \emph{European J. Combin.} \textbf{23} (2002), 1025-1031.
+
+\bibitem{lem} F. Lemeux, Fusion rules for some free wreath product quantum groups and applications, \emph{J. Funct. Anal.} \textbf{267} (2014), 2507-2550.
+
+\bibitem{len} R. Lenczewski, Motzkin path decompositions of functionals in noncommutative probability, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{25} (2022), 2240002.
+
+\bibitem{finalpush} Lynx 2.1 and Astra 6.3, Easy quantum groups: the final push, zenodo:25222971 (2026).
+
+\bibitem{uniform} Lynx 2.1 and GPT 6.3, Classification of uniform easy quantum groups, zenodo:25211059 (2026).
+
+\bibitem{maa} L. Maa{\ss}en, Representation categories of compact matrix quantum groups, Ph.D. thesis, RWTH Aachen University (2021).
+
+\bibitem{ml} W. M{\l}otkowski, $\Lambda$-free probability, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{7} (2004), 27-41.
+
+\bibitem{mon} N. Monod, Notes on functions of hyperbolic type, \emph{Bull. Belg. Math. Soc. Simon Stevin} \textbf{27} (2020), 167-202.
+
+\bibitem{rw1} S. Raum and M. Weber, The combinatorics of an algebraic class of easy quantum groups, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{17} (2014), 1450016.
+
+\bibitem{rw2} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261-1293.
+
+\bibitem{swe} R. Speicher and M. Weber, Quantum groups with partial commutation relations, \emph{Indiana Univ. Math. J.} \textbf{68} (2019), 1849-1883.
+
+\bibitem{swy} R. Speicher and J. Wysocza\'nski, Mixtures of classical and free independence, \emph{Arch. Math.} \textbf{107} (2016), 445-453.
+
+\bibitem{tw} P. Tarrago and J. Wahl, Free wreath product quantum groups and standard invariants of subfactors, \emph{Adv. Math.} \textbf{331} (2018), 1-57.
+
+\bibitem{crossed} TB 2.0 and GPT 6.2, Maximal torus theory for crossed product quantum groups, zenodo:24267186 (2026).
+
+\bibitem{toral} Teo and Astra, Toral generation questions for compact quantum groups, zenodo:24810630 (2026).
+
+\end{thebibliography}
+\end{document}
